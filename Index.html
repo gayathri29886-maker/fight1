@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skyscraper Tycoon</title>
+    <title>Skyscraper Tycoon - Builds Updated</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
@@ -24,48 +24,59 @@
             color: var(--font-color);
             margin: 0;
             padding: 0.5rem;
-            height: 100vh;
+            min-height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             user-select: none;
         }
 
         .game-container {
             width: 100%;
             max-width: 1320px;
-            height: calc(100vh - 1rem);
+            min-height: calc(100dvh - 1rem);
             background: linear-gradient(145deg, #111827 0%, #0b0f19 100%);
             border-radius: 1.25rem;
             box-shadow: 0 0 50px rgba(99, 102, 241, 0.15), inset 0 0 2px rgba(255, 255, 255, 0.1);
-            padding: 1rem;
+            padding: 0.9rem;
             border: 1px solid #1f2937;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 0.5rem;
             position: relative;
         }
 
+        @media (min-width: 1024px) {
+            body { overflow: hidden; height: 100dvh; }
+            .game-container { height: calc(100dvh - 1rem); }
+        }
+
         .stat-card {
-            background: rgba(31, 41, 55, 0.7);
+            background: rgba(31, 41, 55, 0.75);
             backdrop-filter: blur(8px);
-            padding: 0.6rem 0.8rem;
+            padding: 0.6rem 0.75rem;
             border-radius: 0.75rem;
             border: 1px solid rgba(255, 255, 255, 0.08);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
             transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .stat-card:hover {
             border-color: rgba(99, 102, 241, 0.4);
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
         .glow-btn {
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+            touch-action: manipulation;
         }
 
         .glow-btn::after {
@@ -76,26 +87,31 @@
             background: linear-gradient(60deg, transparent, rgba(255,255,255,0.15), transparent);
             transform: rotate(30deg);
             transition: 0.5s;
+            pointer-events: none;
         }
 
         .glow-btn:hover::after { left: 100%; }
 
         .glow-btn:hover:not(:disabled) {
-            transform: translateY(-2px) scale(1.01);
+            transform: translateY(-1px) scale(1.01);
             box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
         }
 
         .modal-overlay {
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: rgba(5, 8, 15, 0.88);
+            inset: 0;
+            background-color: rgba(5, 8, 15, 0.9);
             backdrop-filter: blur(8px);
             display: none;
             justify-content: center;
             align-items: center;
-            z-index: 1000;
+            z-index: 2000;
             padding: 1rem;
             animation: fadeIn 0.2s ease-out;
+        }
+
+        #credit-scene-modal {
+            z-index: 10050;
         }
 
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -106,7 +122,7 @@
             border-radius: 1.25rem;
             max-width: 820px;
             width: 100%;
-            max-height: 86vh;
+            max-height: 86dvh;
             display: flex;
             flex-direction: column;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 30px rgba(99, 102, 241, 0.2);
@@ -115,7 +131,7 @@
 
         #tower-viewport {
             height: 100%;
-            min-height: 300px;
+            min-height: 240px;
             background: radial-gradient(circle at 50% 20%, #0369a120 0%, #0f172a 70%, #020617 100%);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 0.85rem;
@@ -174,13 +190,13 @@
 <body>
 
 <!-- START SCREEN OVERLAY -->
-<div id="start-screen" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at center, #111827 0%, #030712 100%); z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 1rem;">
-    <div style="background: rgba(17, 24, 39, 0.9); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 1.5rem; padding: 2rem; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(99, 102, 241, 0.2); backdrop-filter: blur(12px);">
+<div id="start-screen" style="position: fixed; inset: 0; background: radial-gradient(circle at center, #111827 0%, #030712 100%); z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 1rem;">
+    <div style="background: rgba(17, 24, 39, 0.94); border: 1px solid rgba(99, 102, 241, 0.35); border-radius: 1.5rem; padding: 2rem; max-width: 500px; width: 100%; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(99, 102, 241, 0.2); backdrop-filter: blur(12px);">
         <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏗️</div>
         <h1 style="font-size: 1.6rem; font-weight: 900; color: #f3f4f6; margin-bottom: 0.25rem; letter-spacing: -0.025em;">SKYSCRAPER TYCOON</h1>
-        <p style="font-size: 0.8rem; color: #9ca3af; margin-bottom: 1.25rem;">AP Master Engine &bull; Reach Level 10,000 for SkyScraper Developer</p>
+        <p style="font-size: 0.8rem; color: #9ca3af; margin-bottom: 1.25rem;">AP Master Engine &bull; Max Build Time: 30 Ticks</p>
         
-        <div style="background: rgba(31, 41, 55, 0.6); border: 1px solid rgba(255,255,255,0.08); border-radius: 1rem; padding: 1rem; margin-bottom: 1.25rem; text-align: left;">
+        <div style="background: rgba(31, 41, 55, 0.65); border: 1px solid rgba(255,255,255,0.08); border-radius: 1rem; padding: 1rem; margin-bottom: 1.25rem; text-align: left;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
                 <label for="initial-money-slider" style="font-size: 0.8rem; font-weight: bold; color: #d1d5db;">Initial Money Starter</label>
                 <span id="slider-value-display" style="font-size: 0.95rem; font-weight: 900; color: #10b981;">₹15,000</span>
@@ -193,10 +209,13 @@
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-            <button onclick="startGame()" class="glow-btn" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; font-weight: 900; font-size: 0.95rem; padding: 0.75rem 2rem; border-radius: 0.85rem; border: none; cursor: pointer; width: 100%; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);">
+            <button type="button" onclick="startGame()" class="glow-btn" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; font-weight: 900; font-size: 0.95rem; padding: 0.75rem 2rem; border-radius: 0.85rem; border: none; cursor: pointer; width: 100%; box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);">
                 🚀 START GAME
             </button>
-            <button onclick="openCreditModal()" class="glow-btn" style="background: rgba(55, 65, 81, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); color: #d1d5db; font-weight: 700; font-size: 0.85rem; padding: 0.65rem 2rem; border-radius: 0.85rem; cursor: pointer; width: 100%;">
+            <button id="continue-game-btn" type="button" onclick="continueSavedGame()" class="glow-btn hidden" style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color: white; font-weight: 800; font-size: 0.85rem; padding: 0.65rem 2rem; border-radius: 0.85rem; border: none; cursor: pointer; width: 100%;">
+                💾 CONTINUE SAVED TOWER
+            </button>
+            <button type="button" onclick="openCreditModal()" class="glow-btn" style="background: rgba(55, 65, 81, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); color: #f3f4f6; font-weight: 700; font-size: 0.85rem; padding: 0.65rem 2rem; border-radius: 0.85rem; cursor: pointer; width: 100%;">
                 📜 Credit Scene
             </button>
         </div>
@@ -206,38 +225,38 @@
 <div class="game-container">
     
     <!-- HEADER BAR -->
-    <div class="flex justify-between items-center pb-2 border-b border-gray-800">
+    <div class="flex flex-wrap justify-between items-center gap-2 pb-2 border-b border-gray-800">
         <div>
-            <h1 class="text-xl font-black text-gray-100 tracking-tight flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-black text-gray-100 tracking-tight flex items-center gap-2">
                 <span>🏗️ SKYSCRAPER TYCOON</span>
                 <span class="text-[9px] bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-2 py-0.5 rounded-full font-bold uppercase tracking-widest shadow-md">AP Engine</span>
             </h1>
             <p class="text-[11px] text-gray-400">Single-Screen Commercial Real Estate Management Platform</p>
         </div>
 
-        <div class="flex items-center gap-2">
-            <button onclick="handleAPAuth()" class="glow-btn bg-gradient-to-r from-amber-500 via-red-600 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-white font-black py-1.5 px-3 rounded-xl text-xs flex items-center gap-1 shadow-lg border border-amber-400/50">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button type="button" onclick="handleAPAuth()" class="glow-btn bg-gradient-to-r from-amber-500 via-red-600 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-white font-black py-1.5 px-3 rounded-xl text-xs flex items-center gap-1 shadow-lg border border-amber-400/50">
                 <span>⚡ AP OPERATOR</span>
             </button>
 
-            <button onclick="toggleModal('loan-modal')" class="glow-btn bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold py-1.5 px-2.5 rounded-xl text-xs flex items-center gap-1 shadow-md">
+            <button type="button" onclick="toggleModal('loan-modal')" class="glow-btn bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold py-1.5 px-2.5 rounded-xl text-xs flex items-center gap-1 shadow-md">
                 <span>🏦 Bank Loans</span>
                 <span id="active-loan-badge" class="bg-red-500 text-[9px] px-1.5 py-0.2 rounded-full hidden">Active</span>
             </button>
 
-            <button onclick="toggleModal('stocks-modal')" class="glow-btn bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-1.5 px-2.5 rounded-xl text-xs flex items-center gap-1 shadow-md">
+            <button type="button" onclick="toggleModal('stocks-modal')" class="glow-btn bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-1.5 px-2.5 rounded-xl text-xs flex items-center gap-1 shadow-md">
                 <span>📈 Stock Market</span>
             </button>
 
-            <button onclick="toggleModal('settings-panel')" class="text-gray-400 hover:text-white p-1.5 bg-gray-800/80 rounded-xl border border-gray-700">
+            <button type="button" onclick="toggleModal('settings-panel')" class="text-gray-400 hover:text-white p-1.5 bg-gray-800/80 rounded-xl border border-gray-700" aria-label="Settings">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.526.321 1.026.321 1.526 0l.52-.312z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
             </button>
         </div>
     </div>
 
     <!-- LEVEL HUD -->
-    <div onclick="toggleModal('levels-modal')" class="p-2 bg-gradient-to-r from-indigo-950/80 via-purple-950/60 to-gray-900 border border-indigo-800/60 rounded-xl shadow-lg cursor-pointer hover:border-indigo-500 transition-all my-1">
-        <div class="flex justify-between items-center text-xs font-semibold mb-0.5">
+    <div onclick="toggleModal('levels-modal')" class="p-2 bg-gradient-to-r from-indigo-950/80 via-purple-950/60 to-gray-900 border border-indigo-800/60 rounded-xl shadow-lg cursor-pointer hover:border-indigo-500 transition-all">
+        <div class="flex flex-wrap justify-between items-center gap-1 text-xs font-semibold mb-0.5">
             <div class="flex items-center gap-2">
                 <span class="text-indigo-300">Level <span id="level-display" class="font-black text-indigo-100 text-xs">1</span></span>
                 <span id="level-title" class="text-[9px] bg-indigo-900/80 text-indigo-200 px-2 py-0.5 rounded-md border border-indigo-700">Novice Developer</span>
@@ -253,21 +272,29 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
         <div class="stat-card">
             <p class="text-[9px] font-bold uppercase tracking-wider text-gray-400">Net Treasury</p>
-            <p id="money-display" class="text-xl font-black text-emerald-400 mt-0.5">₹15,000</p>
+            <p id="money-display" class="text-lg sm:text-xl font-black text-emerald-400 mt-0.5">₹15,000</p>
         </div>
         <div class="stat-card">
             <p class="text-[9px] font-bold uppercase tracking-wider text-gray-400">Built Units</p>
-            <p id="apartment-display" class="text-xl font-black text-indigo-400 mt-0.5">0</p>
+            <p id="apartment-display" class="text-lg sm:text-xl font-black text-indigo-400 mt-0.5">0</p>
         </div>
         <div class="stat-card">
-            <p class="text-[9px] font-bold uppercase tracking-wider text-gray-400">Floor Capacity</p>
-            <p id="land-display" class="text-xl font-black text-yellow-400 mt-0.5">0 / 2</p>
-            <p id="plot-status" class="text-[9px] text-emerald-400 font-semibold">2 Floors Available</p>
+            <div>
+                <p class="text-[9px] font-bold uppercase tracking-wider text-gray-400">Floor Capacity</p>
+                <div class="flex items-baseline justify-between gap-1 mt-0.5">
+                    <p id="land-display" class="text-lg sm:text-xl font-black text-yellow-400">0 / 2</p>
+                    <span id="land-cost-display" class="text-[10px] font-bold text-gray-200">₹1,000</span>
+                </div>
+                <p id="plot-status" class="text-[9px] text-emerald-400 font-semibold">2 Floor(s) Open</p>
+            </div>
+            <button id="buy-land-btn" type="button" onclick="buyLand()" class="glow-btn mt-1.5 w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-1.5 px-2.5 rounded-lg text-[11px] shadow-md">
+                Acquire +1 Floor
+            </button>
         </div>
         <div class="stat-card">
             <p class="text-[9px] font-bold uppercase tracking-wider text-gray-400">Market Rent Yield</p>
             <div class="flex items-center gap-1 mt-0.5">
-                <p id="rent-rate-display" class="text-lg font-black text-emerald-400">₹0</p>
+                <p id="rent-rate-display" class="text-base sm:text-lg font-black text-emerald-400">₹0</p>
                 <span id="rent-pulse" class="text-emerald-300 font-bold text-[9px]"></span>
             </div>
             <p id="event-effect-indicator" class="text-[8px] text-gray-400 truncate">Fluctuates live with occupancy</p>
@@ -275,18 +302,22 @@
     </div>
 
     <!-- MAIN WORKSPACE SPLIT -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 flex-grow overflow-hidden my-1">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-2 flex-grow lg:overflow-hidden">
         
         <!-- Left 2 Cols: Tower Viewport -->
-        <div class="lg:col-span-2 flex flex-col h-full overflow-hidden">
-            <div class="flex justify-between items-center mb-1 px-1">
-                <h2 class="text-[11px] font-bold text-gray-300 uppercase tracking-wider">Tower Structural View <span class="text-[9px] text-gray-500 lowercase">(click floor to inspect)</span></h2>
+        <div class="lg:col-span-2 flex flex-col h-full min-h-[260px] overflow-hidden">
+            <div class="flex flex-wrap justify-between items-center gap-1 mb-1 px-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <h2 class="text-[11px] font-bold text-gray-300 uppercase tracking-wider">Tower Structural View <span class="text-[9px] text-gray-500 lowercase">(tap floor to inspect)</span></h2>
+                    <span id="skyline-tier-badge" class="text-[9px] bg-emerald-950/90 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-700/70">Foundation</span>
+                    <span id="multiplier-badge" class="text-[9px] bg-amber-950/90 text-amber-300 px-2 py-0.5 rounded-full border border-amber-700/70">1.00x Yield</span>
+                </div>
                 <span id="occupancy-rate-display" class="text-[9px] text-indigo-300 font-semibold bg-indigo-950/80 px-2 py-0.5 rounded-full border border-indigo-800">Market Occupancy: 100%</span>
             </div>
             <div id="tower-viewport" class="flex-grow">
                 <div class="tower-base"></div>
                 <div id="empty-tower-msg" class="text-center my-auto text-gray-400 text-xs font-medium">
-                    🌆 No floors constructed yet.<br>Click <b>Build Units</b> on the right dashboard to construct your first floor!
+                    🌆 No floors constructed yet.<br>Tap <b>Build Units</b> to construct your first floor!
                 </div>
             </div>
         </div>
@@ -296,37 +327,35 @@
             <div class="space-y-2">
                 <h2 class="text-[11px] font-bold text-gray-300 uppercase tracking-wider border-b border-gray-800 pb-1">Management Hub</h2>
 
-                <button onclick="toggleModal('build-modal')" class="glow-btn w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-2 px-3 rounded-xl shadow-md flex items-center justify-between text-xs">
+                <button type="button" onclick="toggleModal('build-modal')" class="glow-btn w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-2.5 px-3 rounded-xl shadow-md flex items-center justify-between text-xs">
                     <span class="flex items-center gap-1.5">🏢 Build Units</span>
                     <span id="build-options-count" class="text-[9px] bg-emerald-950 text-emerald-200 px-2 py-0.5 rounded-md border border-emerald-700">20 Options</span>
                 </button>
 
-                <button onclick="toggleModal('amenities-modal')" class="glow-btn w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-2 px-3 rounded-xl shadow-md flex items-center justify-between text-xs">
+                <button type="button" onclick="toggleModal('portfolio-modal')" class="glow-btn w-full bg-gradient-to-r from-cyan-600 to-sky-600 hover:from-cyan-500 hover:to-sky-500 text-white font-bold py-2.5 px-3 rounded-xl shadow-md flex items-center justify-between text-xs">
+                    <span class="flex items-center gap-1.5">📊 Portfolio</span>
+                    <span id="queue-count-badge" class="text-[9px] bg-cyan-950 text-cyan-200 px-2 py-0.5 rounded-md border border-cyan-700">0 Building</span>
+                </button>
+
+                <button type="button" onclick="toggleModal('amenities-modal')" class="glow-btn w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-2.5 px-3 rounded-xl shadow-md flex items-center justify-between text-xs">
                     <span class="flex items-center gap-1.5">✨ Tower Amenities</span>
                     <span id="amenities-count-badge" class="text-[9px] bg-purple-950 text-purple-200 px-2 py-0.5 rounded-md border border-purple-700">0/200 Stacks</span>
                 </button>
 
-                <button onclick="toggleModal('executives-modal')" class="glow-btn w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold py-2 px-3 rounded-xl shadow-md flex items-center justify-between text-xs">
+                <button type="button" onclick="toggleModal('executives-modal')" class="glow-btn w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold py-2.5 px-3 rounded-xl shadow-md flex items-center justify-between text-xs">
                     <span class="flex items-center gap-1.5">👔 Executive Staff</span>
                     <span id="executives-count-badge" class="text-[9px] bg-amber-950 text-amber-200 px-2 py-0.5 rounded-md border border-amber-700">0/200 Stacks</span>
                 </button>
 
-                <button onclick="toggleModal('levels-modal')" class="glow-btn w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold py-2 px-3 rounded-xl shadow-md flex items-center justify-between text-xs">
+                <button type="button" onclick="toggleModal('levels-modal')" class="glow-btn w-full bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-500 hover:to-indigo-600 text-white font-bold py-2.5 px-3 rounded-xl shadow-md flex items-center justify-between text-xs">
                     <span class="flex items-center gap-1.5">🏆 Perks & City Events</span>
                     <span id="event-badge" class="text-[9px] bg-blue-950 text-blue-200 px-2 py-0.5 rounded-md border border-blue-700">View Status</span>
                 </button>
             </div>
 
-            <!-- Floor Expansion Card -->
-            <div class="bg-gray-800/80 p-2 rounded-xl border border-gray-700/80">
-                <div class="flex justify-between items-center mb-0.5">
-                    <span class="text-xs font-bold text-blue-300">Expand Floor Capacity 🗺️</span>
-                    <span id="land-cost-display" class="text-xs font-bold text-gray-100">₹1,000</span>
-                </div>
-                <p class="text-[9px] text-gray-400 mb-1.5">Unlocks +1 floor slot to support higher building construction.</p>
-                <button id="buy-land-btn" onclick="buyLand()" class="glow-btn w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-1 px-3 rounded-lg text-xs shadow-md">
-                    Acquire +1 Floor
-                </button>
+            <div class="bg-gray-800/70 p-2.5 rounded-xl border border-gray-700/70 text-[10px] text-gray-300 space-y-1">
+                <p class="font-bold text-indigo-300">Goal: Level 10,000</p>
+                <p class="text-gray-400">Build times are capped at 30 ticks. Check <span class="text-cyan-300 font-semibold">Portfolio</span> for live timers.</p>
             </div>
         </div>
 
@@ -336,11 +365,37 @@
     <div id="message-box" class="p-2 bg-emerald-950/80 border border-emerald-700 text-emerald-300 rounded-xl hidden text-xs font-medium shadow-lg"></div>
 
     <!-- FOOTER -->
-    <footer class="text-center text-[10px] text-gray-500 pt-1 border-t border-gray-800/80 flex justify-between items-center px-2">
+    <footer class="text-center text-[10px] text-gray-500 pt-1 border-t border-gray-800/80 flex flex-wrap justify-between items-center gap-1 px-2">
         <span>Developed by Sukesh(G7A) &bull; Skyscraper Tycoon Pro Edition</span>
-        <span id="game-status-clock" class="text-indigo-400 font-mono">Running (Fresh State)</span>
+        <span id="game-status-clock" class="text-indigo-400 font-mono">Running (rAF Tick Engine)</span>
     </footer>
 
+</div>
+
+<!-- MODAL: PORTFOLIO & CONSTRUCTION TIMERS -->
+<div id="portfolio-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 640px;">
+        <div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center">
+            <h2 class="text-sm font-bold text-cyan-300">📊 Portfolio & Active Build Timers</h2>
+            <button type="button" onclick="toggleModal('portfolio-modal')" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button>
+        </div>
+        <div class="p-3 overflow-y-auto space-y-3 text-xs">
+            <div class="bg-gray-800/90 p-2.5 rounded-xl border border-gray-700 space-y-2">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-amber-300">⏳ Under Construction (Max 30 Ticks)</h3>
+                    <span id="portfolio-queue-summary" class="text-[10px] text-gray-400">0 active</span>
+                </div>
+                <div id="portfolio-queue-list" class="space-y-1.5 text-[11px] text-gray-300"></div>
+            </div>
+            <div class="bg-gray-800/90 p-2.5 rounded-xl border border-gray-700 space-y-2">
+                <h3 class="font-bold text-emerald-300">🏢 Completed Units Breakdown</h3>
+                <div id="portfolio-units-list" class="space-y-1 text-[11px] text-gray-300"></div>
+            </div>
+        </div>
+        <div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right">
+            <button type="button" onclick="toggleModal('portfolio-modal')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button>
+        </div>
+    </div>
 </div>
 
 <!-- MODAL: AP MASTER OPERATOR PANEL -->
@@ -348,10 +403,9 @@
     <div class="modal-content" style="max-width: 800px;">
         <div class="p-3 bg-gradient-to-r from-amber-900/90 via-purple-900/90 to-gray-900 border-b border-amber-500/40 flex justify-between items-center">
             <h2 class="text-sm font-black text-amber-300 flex items-center gap-2"><span>⚡</span> AP MASTER SUPREME OPERATOR CONTROL PANEL</h2>
-            <button onclick="toggleModal('ap-panel')" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button>
+            <button type="button" onclick="toggleModal('ap-panel')" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button>
         </div>
         <div class="p-3 overflow-y-auto space-y-3 text-xs">
-            
             <div class="bg-gray-800/90 p-2.5 rounded-xl border border-gray-700 space-y-2">
                 <h3 class="font-bold text-amber-400 text-xs uppercase tracking-wider">💰 Instant Treasury, Floor & Level Grants</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -359,19 +413,19 @@
                         <label class="text-[9px] text-gray-400 block mb-0.5">Add Cash (₹)</label>
                         <div class="flex gap-1">
                             <input type="number" id="ap-cash-input" value="1000000000" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-2 py-1 text-white font-mono text-xs">
-                            <button onclick="apGiveCash()" class="glow-btn bg-amber-600 hover:bg-amber-500 text-white font-bold px-2 py-1 rounded-lg">Add</button>
+                            <button type="button" onclick="apGiveCash()" class="glow-btn bg-amber-600 hover:bg-amber-500 text-white font-bold px-2 py-1 rounded-lg">Add</button>
                         </div>
                     </div>
                     <div>
                         <label class="text-[9px] text-gray-400 block mb-0.5">Add Floor Capacity</label>
                         <div class="flex gap-1">
                             <input type="number" id="ap-land-input" value="50" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-2 py-1 text-white font-mono text-xs">
-                            <button onclick="apGiveLand()" class="glow-btn bg-amber-600 hover:bg-amber-500 text-white font-bold px-2 py-1 rounded-lg">Add</button>
+                            <button type="button" onclick="apGiveLand()" class="glow-btn bg-amber-600 hover:bg-amber-500 text-white font-bold px-2 py-1 rounded-lg">Add</button>
                         </div>
                     </div>
                     <div>
                         <label class="text-[9px] text-gray-400 block mb-0.5">Instant Level Boost</label>
-                        <button onclick="apAdd500Levels()" class="glow-btn bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-bold w-full py-1.5 px-2 rounded-lg shadow-md">Add +500 Level ⚡</button>
+                        <button type="button" onclick="apAdd500Levels()" class="glow-btn bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-bold w-full py-1.5 px-2 rounded-lg shadow-md">500 level ⚡</button>
                     </div>
                 </div>
             </div>
@@ -379,128 +433,143 @@
             <div class="bg-gray-800/90 p-2.5 rounded-xl border border-gray-700 space-y-2">
                 <h3 class="font-bold text-purple-400 text-xs uppercase tracking-wider">⚡ Direct AP Supreme Buildings Spawner (5 Unique Options)</h3>
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-                    <button onclick="buildFloor('apoffice')" class="glow-btn bg-gradient-to-r from-purple-600 to-amber-600 hover:from-purple-500 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] shadow-md truncate">
-                        1. AP Office (+₹50B/s)
-                    </button>
-                    <button onclick="buildFloor('apcyber')" class="glow-btn bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] shadow-md truncate">
-                        2. AP Cyber Citadel (+₹250B/s)
-                    </button>
-                    <button onclick="buildFloor('apapex')" class="glow-btn bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] shadow-md truncate">
-                        3. AP Apex Megagrid (+₹1T/s)
-                    </button>
-                    <button onclick="buildFloor('apquantum')" class="glow-btn bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] shadow-md truncate">
-                        4. AP Quantum Spire (+₹5T/s)
-                    </button>
-                    <button onclick="buildFloor('apcelestial')" class="glow-btn bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] shadow-md truncate sm:col-span-2">
-                        5. AP Celestial Starstation (+₹25T/s)
-                    </button>
+                    <button type="button" onclick="buildFloor('apoffice')" class="glow-btn bg-gradient-to-r from-purple-600 to-amber-600 hover:from-purple-500 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] shadow-md truncate">1. AP Office (+₹50B/s)</button>
+                    <button type="button" onclick="buildFloor('apcyber')" class="glow-btn bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] shadow-md truncate">2. AP Cyber Citadel (+₹250B/s)</button>
+                    <button type="button" onclick="buildFloor('apapex')" class="glow-btn bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] shadow-md truncate">3. AP Apex Megagrid (+₹1T/s)</button>
+                    <button type="button" onclick="buildFloor('apquantum')" class="glow-btn bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-500 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] shadow-md truncate">4. AP Quantum Spire (+₹5T/s)</button>
+                    <button type="button" onclick="buildFloor('apcelestial')" class="glow-btn bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] shadow-md truncate sm:col-span-2">5. AP Celestial Starstation (+₹25T/s)</button>
                 </div>
             </div>
 
             <div class="bg-gray-800/90 p-2.5 rounded-xl border border-gray-700 space-y-2">
                 <h3 class="font-bold text-red-400 text-xs uppercase tracking-wider">⚡ Hyper Speed Engine & Auto-Pilot AP Powers</h3>
                 <div class="flex flex-wrap gap-1.5">
-                    <button onclick="apSetSpeed(100)" class="glow-btn bg-red-600 hover:bg-red-500 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">10x Insane Speed (100ms)</button>
-                    <button onclick="apSetSpeed(500)" class="glow-btn bg-amber-600 hover:bg-amber-500 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">2x Fast Speed (500ms)</button>
-                    <button onclick="apSetSpeed(1000)" class="glow-btn bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Normal Speed (1s)</button>
-                    <button onclick="apToggleAutoBuild()" class="glow-btn bg-gradient-to-r from-green-600 to-emerald-600 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Toggle Auto-Build Bot</button>
-                    <button onclick="apInfiniteCash()" class="glow-btn bg-gradient-to-r from-red-600 to-amber-600 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Grant ₹999 Trillion Cash</button>
-                    <button onclick="apMaxAllStacks()" class="glow-btn bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Max All Stacks (10x)</button>
-                    <button onclick="apFreePrices()" class="glow-btn bg-amber-600 hover:bg-amber-500 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Zero Cost Toggle</button>
-                    <button onclick="apClearLoans()" class="glow-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Wipe All Loans</button>
+                    <button type="button" onclick="apSetSpeed(100)" class="glow-btn bg-red-600 hover:bg-red-500 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">10x Insane Speed (100ms)</button>
+                    <button type="button" onclick="apSetSpeed(500)" class="glow-btn bg-amber-600 hover:bg-amber-500 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">2x Fast Speed (500ms)</button>
+                    <button type="button" onclick="apSetSpeed(1000)" class="glow-btn bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Normal Speed (1s)</button>
+                    <button type="button" onclick="apToggleAutoBuild()" class="glow-btn bg-gradient-to-r from-green-600 to-emerald-600 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Toggle Auto-Build Bot</button>
+                    <button type="button" onclick="apInfiniteCash()" class="glow-btn bg-gradient-to-r from-red-600 to-amber-600 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Grant ₹999 Trillion Cash</button>
+                    <button type="button" onclick="apMaxAllStacks()" class="glow-btn bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Max All Stacks (10x)</button>
+                    <button type="button" onclick="apFreePrices()" class="glow-btn bg-amber-600 hover:bg-amber-500 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Zero Cost Toggle</button>
+                    <button type="button" onclick="apClearLoans()" class="glow-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1 px-2.5 rounded-lg text-[10px]">Wipe All Loans</button>
                 </div>
             </div>
 
             <div class="bg-gray-800/90 p-2.5 rounded-xl border border-gray-700 space-y-2">
                 <h3 class="font-bold text-blue-400 text-xs uppercase tracking-wider">🌐 Global City Economic Events Controller</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <div>
-                        <select id="ap-event-select" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-2 py-1 text-white text-xs">
-                            <option value="BOOM">🌆 Economic Boom (+50% Rent, +30% Occ)</option>
-                            <option value="TECH">💻 Tech Surge (+100% Rent Yields)</option>
-                            <option value="TOURISM">🔭 Tourism Explosion (+100% Rent Yields)</option>
-                            <option value="HYPER">⚡ AP Golden Era (+500% Rent Yields)</option>
-                            <option value="CRASH">📉 Market Crash (-30% Rent Yields)</option>
-                            <option value="NORMAL">⚖️ Normal Stable Market</option>
-                        </select>
-                    </div>
+                    <select id="ap-event-select" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-2 py-1 text-white text-xs">
+                        <option value="BOOM">🌆 Economic Boom (+50% Rent, +30% Occ)</option>
+                        <option value="TECH">💻 Tech Surge (+100% Rent Yields)</option>
+                        <option value="TOURISM">🔭 Tourism Explosion (+100% Rent Yields)</option>
+                        <option value="HYPER">⚡ AP Golden Era (+500% Rent Yields)</option>
+                        <option value="CRASH">📉 Market Crash (-30% Rent Yields)</option>
+                        <option value="NORMAL">⚖️ Normal Stable Market</option>
+                    </select>
                     <div class="flex gap-1">
                         <input type="number" id="ap-event-duration" value="60" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-2 py-1 text-white font-mono text-xs">
-                        <button onclick="apTriggerEvent()" class="glow-btn bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1 rounded-lg text-xs">Force Event</button>
+                        <button type="button" onclick="apTriggerEvent()" class="glow-btn bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1 rounded-lg text-xs">Force Event</button>
                     </div>
                 </div>
             </div>
-
         </div>
         <div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right">
-            <button onclick="toggleModal('ap-panel')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-4 rounded-xl text-xs">Close AP Panel</button>
+            <button type="button" onclick="toggleModal('ap-panel')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-4 rounded-xl text-xs">Close AP Panel</button>
         </div>
     </div>
 </div>
 
 <!-- MODALS -->
-<div id="build-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">🏢 Build Tower Units (20 Options)</h2><button onclick="toggleModal('build-modal')" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button></div><div id="build-modal-body" class="p-3 overflow-y-auto space-y-2"></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button onclick="toggleModal('build-modal')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
+<div id="build-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">🏢 Build Tower Units (20 Options)</h2><button type="button" onclick="toggleModal('build-modal')" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button></div><div id="build-modal-body" class="p-3 overflow-y-auto space-y-2"></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button type="button" onclick="toggleModal('build-modal')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
 
-<div id="amenities-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">✨ Tower Amenities (20 Options, Stackable to 10x)</h2><button onclick="toggleModal('amenities-modal')" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button></div><div id="amenities-modal-body" class="p-3 overflow-y-auto space-y-2"></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button onclick="toggleModal('amenities-modal')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
+<div id="amenities-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">✨ Tower Amenities (20 Options, Stackable to 10x)</h2><button type="button" onclick="toggleModal('amenities-modal')" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button></div><div id="amenities-modal-body" class="p-3 overflow-y-auto space-y-2"></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button type="button" onclick="toggleModal('amenities-modal')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
 
-<div id="executives-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">👔 Executive Staff Managers (20 Options, Stackable to 10x)</h2><button onclick="toggleModal('executives-modal')" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button></div><div id="executives-modal-body" class="p-3 overflow-y-auto space-y-2"></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button onclick="toggleModal('executives-modal')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
+<div id="executives-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">👔 Executive Staff Managers (20 Options, Stackable to 10x)</h2><button type="button" onclick="toggleModal('executives-modal')" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button></div><div id="executives-modal-body" class="p-3 overflow-y-auto space-y-2"></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button type="button" onclick="toggleModal('executives-modal')" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
 
-<div id="levels-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">🏆 Level Progression & City Events</h2><button onclick="toggleModal('levels-modal')" class="text-gray-400 text-lg px-2">&times;</button></div><div class="p-3 space-y-3"><div class="bg-indigo-950/50 p-3 border border-indigo-800/80 rounded-xl"><div class="grid grid-cols-2 gap-2 text-xs"><div><p class="text-gray-400">Level:</p><p id="info-level-num" class="font-bold text-white">Level 1</p></div><div><p class="text-gray-400">Rank Title:</p><p id="info-level-title" class="font-bold text-indigo-300">Novice Developer</p></div></div></div><div class="bg-gray-800/90 p-3 rounded-xl border border-gray-700"><div class="flex justify-between items-center mb-1"><span id="event-name-display" class="font-bold text-blue-300 text-xs">Normal Market Conditions</span><span id="event-timer-display" class="text-[9px] bg-blue-900 text-blue-200 px-2 py-0.5 rounded-full">Stable</span></div><p id="event-desc-display" class="text-[10px] text-gray-400">Standard real estate economic climate with steady tenant demand.</p></div></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button onclick="toggleModal('levels-modal')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
+<div id="levels-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">🏆 Level Progression & City Events</h2><button type="button" onclick="toggleModal('levels-modal')" class="text-gray-400 text-lg px-2">&times;</button></div><div class="p-3 space-y-3"><div class="bg-indigo-950/50 p-3 border border-indigo-800/80 rounded-xl"><div class="grid grid-cols-2 gap-2 text-xs"><div><p class="text-gray-400">Level:</p><p id="info-level-num" class="font-bold text-white">Level 1</p></div><div><p class="text-gray-400">Rank Title:</p><p id="info-level-title" class="font-bold text-indigo-300">Novice Developer</p></div></div></div><div class="bg-gray-800/90 p-3 rounded-xl border border-gray-700"><div class="flex justify-between items-center mb-1"><span id="event-name-display" class="font-bold text-blue-300 text-xs">Normal Market Conditions</span><span id="event-timer-display" class="text-[9px] bg-blue-900 text-blue-200 px-2 py-0.5 rounded-full">Stable</span></div><p id="event-desc-display" class="text-[10px] text-gray-400">Standard real estate economic climate with steady tenant demand.</p></div></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button type="button" onclick="toggleModal('levels-modal')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
 
-<div id="loan-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">🏦 Bank Credit Facilities</h2><button onclick="toggleModal('loan-modal')" class="text-gray-400 text-lg px-2">&times;</button></div><div class="p-3 space-y-3"><div id="active-loan-card" class="bg-indigo-950/40 border border-indigo-800 p-2.5 rounded-xl hidden"><div class="grid grid-cols-2 gap-2 text-xs mb-2"><div><p class="text-gray-400 text-[9px]">Total Balance Due:</p><p id="loan-balance-display" class="font-black text-red-400 text-xs">₹0</p></div><div><p class="text-gray-400 text-[9px]">Interest Rate (Every 10s):</p><p id="loan-rate-display" class="font-bold text-yellow-400 text-xs">1.5%</p></div></div><button onclick="repayTotalLoan()" class="glow-btn w-full bg-emerald-600 text-white font-bold py-1.5 px-3 rounded-lg text-xs">Repay Total Loan</button></div><div class="space-y-2"><div class="bg-gray-800/80 p-2 rounded-xl border border-gray-700 flex justify-between items-center"><div><h4 class="font-bold text-blue-300 text-xs">Micro Starter Loan</h4><p class="text-[9px] text-gray-400">Borrow ₹5,000 at 1.5% interest every 10s.</p></div><button onclick="takeLoan(5000, 0.015)" class="glow-btn bg-blue-600 text-white font-bold py-1 px-3 rounded-xl text-xs">Take ₹5,000</button></div><div class="bg-gray-800/80 p-2 rounded-xl border border-gray-700 flex justify-between items-center"><div><h4 class="font-bold text-blue-300 text-xs">Commercial Credit Line</h4><p class="text-[9px] text-gray-400">Borrow ₹20,000 at 2.0% interest every 10s.</p></div><button onclick="takeLoan(20000, 0.020)" class="glow-btn bg-blue-600 text-white font-bold py-1 px-3 rounded-xl text-xs">Take ₹20,000</button></div><div class="bg-gray-800/80 p-2 rounded-xl border border-gray-700 flex justify-between items-center"><div><h4 class="font-bold text-blue-300 text-xs">Megastructure Loan</h4><p class="text-[9px] text-gray-400">Borrow ₹75,000 at 3.0% interest every 10s.</p></div><button onclick="takeLoan(75000, 0.030)" class="glow-btn bg-blue-600 text-white font-bold py-1 px-3 rounded-xl text-xs">Take ₹75,000</button></div></div></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button onclick="toggleModal('loan-modal')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
+<div id="loan-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">🏦 Bank Credit Facilities</h2><button type="button" onclick="toggleModal('loan-modal')" class="text-gray-400 text-lg px-2">&times;</button></div><div class="p-3 space-y-3"><div id="active-loan-card" class="bg-indigo-950/40 border border-indigo-800 p-2.5 rounded-xl hidden"><div class="grid grid-cols-2 gap-2 text-xs mb-2"><div><p class="text-gray-400 text-[9px]">Total Balance Due:</p><p id="loan-balance-display" class="font-black text-red-400 text-xs">₹0</p></div><div><p class="text-gray-400 text-[9px]">Interest Rate (Every 10s):</p><p id="loan-rate-display" class="font-bold text-yellow-400 text-xs">1.5%</p></div></div><button type="button" onclick="repayTotalLoan()" class="glow-btn w-full bg-emerald-600 text-white font-bold py-1.5 px-3 rounded-lg text-xs">Repay Total Loan</button></div><div class="space-y-2"><div class="bg-gray-800/80 p-2 rounded-xl border border-gray-700 flex justify-between items-center"><div><h4 class="font-bold text-blue-300 text-xs">Micro Starter Loan</h4><p class="text-[9px] text-gray-400">Borrow ₹5,000 at 1.5% interest every 10s.</p></div><button type="button" onclick="takeLoan(5000, 0.015)" class="glow-btn bg-blue-600 text-white font-bold py-1 px-3 rounded-xl text-xs">Take ₹5,000</button></div><div class="bg-gray-800/80 p-2 rounded-xl border border-gray-700 flex justify-between items-center"><div><h4 class="font-bold text-blue-300 text-xs">Commercial Credit Line</h4><p class="text-[9px] text-gray-400">Borrow ₹20,000 at 2.0% interest every 10s.</p></div><button type="button" onclick="takeLoan(20000, 0.020)" class="glow-btn bg-blue-600 text-white font-bold py-1 px-3 rounded-xl text-xs">Take ₹20,000</button></div><div class="bg-gray-800/80 p-2 rounded-xl border border-gray-700 flex justify-between items-center"><div><h4 class="font-bold text-blue-300 text-xs">Megastructure Loan</h4><p class="text-[9px] text-gray-400">Borrow ₹75,000 at 3.0% interest every 10s.</p></div><button type="button" onclick="takeLoan(75000, 0.030)" class="glow-btn bg-blue-600 text-white font-bold py-1 px-3 rounded-xl text-xs">Take ₹75,000</button></div></div></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button type="button" onclick="toggleModal('loan-modal')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
 
-<div id="stocks-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">📈 Commercial REIT Stock Portfolio</h2><button onclick="toggleModal('stocks-modal')" class="text-gray-400 text-lg px-2">&times;</button></div><div class="p-3 space-y-2"><div class="bg-gray-800/90 p-2.5 rounded-xl border border-gray-700 flex justify-between items-center"><div><h3 class="font-bold text-teal-300 text-xs">Global REIT Index Fund (GRIT)</h3><p class="text-[9px] text-gray-400">Shares Owned: <span id="grit-shares" class="font-bold text-white">0</span> | Dividend: ~₹80/s per share</p><p class="text-xs font-bold text-gray-200 mt-0.5">Price: ₹5,000</p></div><button onclick="buyStock('grit', 5000)" class="glow-btn bg-teal-600 text-white font-bold py-1 px-3 rounded-xl text-xs">Buy 1 Share</button></div></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button onclick="toggleModal('stocks-modal')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
+<div id="stocks-modal" class="modal-overlay"><div class="modal-content"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">📈 Commercial REIT Stock Portfolio</h2><button type="button" onclick="toggleModal('stocks-modal')" class="text-gray-400 text-lg px-2">&times;</button></div><div class="p-3 space-y-2"><div class="bg-gray-800/90 p-2.5 rounded-xl border border-gray-700 flex justify-between items-center"><div><h3 class="font-bold text-teal-300 text-xs">Global REIT Index Fund (GRIT)</h3><p class="text-[9px] text-gray-400">Shares Owned: <span id="grit-shares" class="font-bold text-white">0</span> | Dividend: ~₹80/s per share</p><p class="text-xs font-bold text-gray-200 mt-0.5">Price: ₹5,000</p></div><button type="button" onclick="buyStock('grit', 5000)" class="glow-btn bg-teal-600 text-white font-bold py-1 px-3 rounded-xl text-xs">Buy 1 Share</button></div></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button type="button" onclick="toggleModal('stocks-modal')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
 
-<div id="inspect-modal" class="modal-overlay"><div class="modal-content" style="max-width: 420px;"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 id="inspect-title" class="text-sm font-bold text-gray-100">Floor Details</h2><button onclick="toggleModal('inspect-modal')" class="text-gray-400 text-lg px-2">&times;</button></div><div class="p-3 space-y-2 text-xs"><div class="bg-gray-800/80 p-2.5 rounded-xl border border-gray-700"><p class="text-gray-400">Floor Type: <span id="inspect-type" class="font-bold text-indigo-300">Commercial</span></p><p class="text-gray-400">Est. Average Yield: <span id="inspect-yield" class="font-bold text-emerald-400">₹0/s</span></p><p class="text-gray-400">Floors Occupied: <span id="inspect-plots" class="font-bold text-yellow-400">1</span></p></div></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button onclick="toggleModal('inspect-modal')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
+<div id="inspect-modal" class="modal-overlay"><div class="modal-content" style="max-width: 420px;"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 id="inspect-title" class="text-sm font-bold text-gray-100">Floor Details</h2><button type="button" onclick="toggleModal('inspect-modal')" class="text-gray-400 text-lg px-2">&times;</button></div><div class="p-3 space-y-2 text-xs"><div class="bg-gray-800/80 p-2.5 rounded-xl border border-gray-700 space-y-1"><p class="text-gray-400">Floor Type: <span id="inspect-type" class="font-bold text-indigo-300">Commercial</span></p><p class="text-gray-400">Est. Average Yield: <span id="inspect-yield" class="font-bold text-emerald-400">₹0/s</span></p><p class="text-gray-400">Floors Occupied: <span id="inspect-plots" class="font-bold text-yellow-400">1</span></p><p class="text-gray-400">Demolish Refund (50%): <span id="inspect-refund" class="font-bold text-amber-300">₹0</span></p></div></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 flex justify-between items-center gap-2"><button type="button" onclick="demolishInspectedFloor()" class="bg-red-700 hover:bg-red-600 text-white font-bold py-1 px-3 rounded-xl text-xs">Demolish Floor</button><button type="button" onclick="toggleModal('inspect-modal')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
 
 <!-- CREDIT SCENE CERTIFICATE MODAL -->
 <div id="credit-scene-modal" class="modal-overlay">
     <div class="modal-content" style="max-width: 520px; background: linear-gradient(135deg, #111827 0%, #1f2937 100%); border: 2px solid #f59e0b;">
         <div class="p-4 bg-gradient-to-r from-amber-950 to-gray-900 border-b border-amber-500/40 flex justify-between items-center">
             <h2 class="text-sm font-black text-amber-300 flex items-center gap-2">🏆 OFFICIAL CERTIFICATE OF ACHIEVEMENT</h2>
-            <button onclick="closeCreditModal()" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button>
+            <button type="button" onclick="closeCreditModal()" class="text-gray-400 hover:text-white font-bold text-lg px-2">&times;</button>
         </div>
         <div class="p-6 text-center space-y-4">
             <div style="border: 2px dashed rgba(245, 158, 11, 0.4); border-radius: 1rem; padding: 1.5rem; background: rgba(15, 23, 42, 0.6);">
                 <p style="font-size: 0.75rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">Certificate of Completion</p>
-                <h3 style="font-size: 1.25rem; font-weight: 900; color: #f59e0b; margin-bottom: 0.5rem;">SkyScraper Developer</h3>
-                <p style="font-size: 0.8rem; color: #d1d5db; margin-bottom: 1rem;">Awarded for successfully attaining Level 10,000 and mastering the Skyscraper Tycoon AP Master Engine.</p>
+                <h3 style="font-size: 1.25rem; font-weight: 900; color: #f59e0b; margin-bottom: 0.25rem;">SkyScraper Developer</h3>
+                <p id="certificate-holder-display" style="font-size: 0.85rem; font-weight: 700; color: #f3f4f6; margin-bottom: 0.5rem;">Sukesh</p>
+                <p style="font-size: 0.8rem; color: #d1d5db; margin-bottom: 1rem;">Awarded for reaching Level 10,000 in Skyscraper Tycoon AP Master Engine.</p>
                 <div style="font-size: 0.7rem; color: #9ca3af; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.75rem;">
-                    🎮 This only for completing the game not for real.
+                    this only for completing the game not for real
                 </div>
             </div>
         </div>
         <div class="p-3 bg-gray-900 border-t border-gray-700 text-right">
-            <button onclick="closeCreditModal()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold py-1 px-5 rounded-xl text-xs">Close Certificate</button>
+            <button type="button" onclick="closeCreditModal()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold py-1 px-5 rounded-xl text-xs">Close Certificate</button>
         </div>
     </div>
 </div>
 
-<div id="settings-panel" class="modal-overlay"><div class="modal-content" style="max-width: 420px;"><div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center"><h2 class="text-sm font-bold text-gray-100">⚙️ Settings</h2><button onclick="toggleModal('settings-panel')" class="text-gray-400 text-lg px-2">&times;</button></div><div class="p-3 space-y-3"><div><label for="font-size-range" class="block text-gray-300 font-medium text-xs mb-1">Interface Font Size</label><input type="range" id="font-size-range" min="12" max="18" value="14" step="1" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer"><p class="text-[10px] text-gray-400 mt-1">Current Size: <span id="current-font-size-display">14</span>px</p></div></div><div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right"><button onclick="toggleModal('settings-panel')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button></div></div></div>
+<div id="settings-panel" class="modal-overlay">
+    <div class="modal-content" style="max-width: 440px;">
+        <div class="p-3 bg-gray-900 border-b border-gray-700 flex justify-between items-center">
+            <h2 class="text-sm font-bold text-gray-100">⚙️ Settings & Save Data</h2>
+            <button type="button" onclick="toggleModal('settings-panel')" class="text-gray-400 text-lg px-2">&times;</button>
+        </div>
+        <div class="p-3 space-y-3 text-xs">
+            <div>
+                <label for="font-size-range" class="block text-gray-300 font-medium mb-1">Interface Font Size</label>
+                <input type="range" id="font-size-range" min="12" max="18" value="14" step="1" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                <p class="text-[10px] text-gray-400 mt-1">Current Size: <span id="current-font-size-display">14</span>px</p>
+            </div>
+            <div>
+                <label for="developer-name-input" class="block text-gray-300 font-medium mb-1">Certificate Name</label>
+                <input id="developer-name-input" type="text" value="Sukesh" maxlength="32" oninput="updateDeveloperName(this.value)" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-white text-xs">
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="saveGame(true)" class="glow-btn bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 px-3 rounded-xl">💾 Save Now</button>
+                <button type="button" onclick="resetGame()" class="glow-btn bg-red-700 hover:bg-red-600 text-white font-bold py-2 px-3 rounded-xl">🗑️ Reset Game</button>
+            </div>
+        </div>
+        <div class="p-2.5 bg-gray-900 border-t border-gray-700 text-right">
+            <button type="button" onclick="toggleModal('settings-panel')" class="bg-gray-700 text-white font-bold py-1 px-4 rounded-xl text-xs">Close</button>
+        </div>
+    </div>
+</div>
 
 <script>
-    const UNIT_TYPES = {
-        commercial: { name: 'Commercial Office', baseMin: 120, baseMax: 220, xp: 2, reqPlots: 1, baseCost: 600, color: 'linear-gradient(90deg, #064e3b, #047857)', borderColor: '#10b981' },
-        corporate: { name: 'Corporate Sky Suite', baseMin: 450, baseMax: 850, xp: 5, reqPlots: 1, baseCost: 2500, color: 'linear-gradient(90deg, #312e81, #4338ca)', borderColor: '#6366f1' },
-        penthouse: { name: 'Luxury Penthouse', baseMin: 1200, baseMax: 2000, xp: 12, reqPlots: 2, baseCost: 8000, color: 'linear-gradient(90deg, #581c87, #7e22ce)', borderColor: '#a855f7' },
-        techhub: { name: 'Tech Innovation Hub', baseMin: 2800, baseMax: 4500, xp: 25, reqPlots: 2, baseCost: 22000, color: 'linear-gradient(90deg, #1e3a8a, #1d4ed8)', borderColor: '#3b82f6' },
-        biodome: { name: 'Bio-Dome Greenhouse', baseMin: 4800, baseMax: 7500, xp: 38, reqPlots: 3, baseCost: 38000, color: 'linear-gradient(90deg, #065f46, #0d9488)', borderColor: '#14b8a6' },
-        observatory: { name: 'Sky Observatory Deck', baseMin: 6000, baseMax: 10000, xp: 50, reqPlots: 3, baseCost: 60000, color: 'linear-gradient(90deg, #713f12, #a16207)', borderColor: '#eab308' },
-        quantum: { name: 'Quantum Data Center', baseMin: 10000, baseMax: 16000, xp: 75, reqPlots: 4, baseCost: 110000, color: 'linear-gradient(90deg, #164e63, #0891b2)', borderColor: '#06b6d4' },
-        helipad: { name: 'Helipad Executive Deck', baseMin: 15000, baseMax: 25000, xp: 100, reqPlots: 4, baseCost: 175000, color: 'linear-gradient(90deg, #881337, #be123c)', borderColor: '#f43f5e' },
-        esports: { name: 'Esports Arena Complex', baseMin: 28000, baseMax: 42000, xp: 140, reqPlots: 3, baseCost: 320000, color: 'linear-gradient(90deg, #4c1d95, #6d28d9)', borderColor: '#8b5cf6' },
-        ai_lab: { name: 'AI Neural Matrix Lab', baseMin: 55000, baseMax: 85000, xp: 200, reqPlots: 4, baseCost: 600000, color: 'linear-gradient(90deg, #1e1b4b, #312e81)', borderColor: '#6366f1' },
-        cryo_vault: { name: 'Cryo Storage Vault', baseMin: 110000, baseMax: 170000, xp: 320, reqPlots: 4, baseCost: 1200000, color: 'linear-gradient(90deg, #0284c7, #0369a1)', borderColor: '#38bdf8' },
-        fusion_plant: { name: 'Micro-Fusion Power Station', baseMin: 250000, baseMax: 400000, xp: 500, reqPlots: 5, baseCost: 2800000, color: 'linear-gradient(90deg, #b45309, #d97706)', borderColor: '#f59e0b' },
-        orbital_relay: { name: 'Orbital Uplink Tower', baseMin: 600000, baseMax: 950000, xp: 800, reqPlots: 5, baseCost: 6500000, color: 'linear-gradient(90deg, #0f766e, #115e59)', borderColor: '#2dd4bf' },
-        metaverse_hub: { name: 'Metaverse Server Vault', baseMin: 1400000, baseMax: 2200000, xp: 1200, reqPlots: 6, baseCost: 15000000, color: 'linear-gradient(90deg, #be185d, #9d174d)', borderColor: '#f43f5e' },
-        hyperloop_depot: { name: 'Sky Hyperloop Depot', baseMin: 3200000, baseMax: 5000000, xp: 1800, reqPlots: 6, baseCost: 35000000, color: 'linear-gradient(90deg, #374151, #1f2937)', borderColor: '#9ca3af' },
+    const SAVE_KEY = 'skyscraper_tycoon_ap_save_v4';
+    const MAX_BUILD_TICKS = 30;
 
-        apoffice: { ap: true, name: '⚡ AP Office', baseMin: 50000000000, baseMax: 50000000000, xp: 1000, reqPlots: 1, baseCost: 1000000000, color: 'linear-gradient(90deg, #78350f, #d97706, #7e22ce)', borderColor: '#f59e0b' },
-        apcyber: { ap: true, name: '⚡ AP Cyber Citadel', baseMin: 250000000000, baseMax: 250000000000, xp: 3000, reqPlots: 2, baseCost: 5000000000, color: 'linear-gradient(90deg, #1e1b4b, #4338ca, #9333ea)', borderColor: '#a855f7' },
-        apapex: { ap: true, name: '⚡ AP Apex Megagrid', baseMin: 1000000000000, baseMax: 1000000000000, xp: 8000, reqPlots: 3, baseCost: 25000000000, color: 'linear-gradient(90deg, #064e3b, #059669, #3b82f6)', borderColor: '#10b981' },
-        apquantum: { ap: true, name: '⚡ AP Quantum Spire', baseMin: 5000000000000, baseMax: 5000000000000, xp: 20000, reqPlots: 4, baseCost: 100000000000, color: 'linear-gradient(90deg, #164e63, #0891b2, #6366f1)', borderColor: '#06b6d4' },
-        apcelestial: { ap: true, name: '⚡ AP Celestial Starstation', baseMin: 25000000000000, baseMax: 25000000000000, xp: 50000, reqPlots: 5, baseCost: 500000000000, color: 'linear-gradient(90deg, #881337, #e11d48, #eab308)', borderColor: '#f43f5e' }
+    const UNIT_TYPES = {
+        commercial: { name: 'Commercial Office', baseMin: 120, baseMax: 220, xp: 2, reqPlots: 1, buildTicks: 6, baseCost: 600, color: 'linear-gradient(90deg, #064e3b, #047857)', borderColor: '#10b981' },
+        corporate: { name: 'Corporate Sky Suite', baseMin: 450, baseMax: 850, xp: 5, reqPlots: 1, buildTicks: 9, baseCost: 2500, color: 'linear-gradient(90deg, #312e81, #4338ca)', borderColor: '#6366f1' },
+        penthouse: { name: 'Luxury Penthouse', baseMin: 1200, baseMax: 2000, xp: 12, reqPlots: 2, buildTicks: 12, baseCost: 8000, color: 'linear-gradient(90deg, #581c87, #7e22ce)', borderColor: '#a855f7' },
+        techhub: { name: 'Tech Innovation Hub', baseMin: 2800, baseMax: 4500, xp: 25, reqPlots: 2, buildTicks: 15, baseCost: 22000, color: 'linear-gradient(90deg, #1e3a8a, #1d4ed8)', borderColor: '#3b82f6' },
+        biodome: { name: 'Bio-Dome Greenhouse', baseMin: 4800, baseMax: 7500, xp: 38, reqPlots: 3, buildTicks: 17, baseCost: 38000, color: 'linear-gradient(90deg, #065f46, #0d9488)', borderColor: '#14b8a6' },
+        observatory: { name: 'Sky Observatory Deck', baseMin: 6000, baseMax: 10000, xp: 50, reqPlots: 3, buildTicks: 19, baseCost: 60000, color: 'linear-gradient(90deg, #713f12, #a16207)', borderColor: '#eab308' },
+        quantum: { name: 'Quantum Data Center', baseMin: 10000, baseMax: 16000, xp: 75, reqPlots: 4, buildTicks: 21, baseCost: 110000, color: 'linear-gradient(90deg, #164e63, #0891b2)', borderColor: '#06b6d4' },
+        helipad: { name: 'Helipad Executive Deck', baseMin: 15000, baseMax: 25000, xp: 100, reqPlots: 4, buildTicks: 22, baseCost: 175000, color: 'linear-gradient(90deg, #881337, #be123c)', borderColor: '#f43f5e' },
+        esports: { name: 'Esports Arena Complex', baseMin: 28000, baseMax: 42000, xp: 140, reqPlots: 3, buildTicks: 24, baseCost: 320000, color: 'linear-gradient(90deg, #4c1d95, #6d28d9)', borderColor: '#8b5cf6' },
+        ai_lab: { name: 'AI Neural Matrix Lab', baseMin: 55000, baseMax: 85000, xp: 200, reqPlots: 4, buildTicks: 25, baseCost: 600000, color: 'linear-gradient(90deg, #1e1b4b, #312e81)', borderColor: '#6366f1' },
+        cryo_vault: { name: 'Cryo Storage Vault', baseMin: 110000, baseMax: 170000, xp: 320, reqPlots: 4, buildTicks: 26, baseCost: 1200000, color: 'linear-gradient(90deg, #0284c7, #0369a1)', borderColor: '#38bdf8' },
+        fusion_plant: { name: 'Micro-Fusion Power Station', baseMin: 250000, baseMax: 400000, xp: 500, reqPlots: 5, buildTicks: 27, baseCost: 2800000, color: 'linear-gradient(90deg, #b45309, #d97706)', borderColor: '#f59e0b' },
+        orbital_relay: { name: 'Orbital Uplink Tower', baseMin: 600000, baseMax: 950000, xp: 800, reqPlots: 5, buildTicks: 28, baseCost: 6500000, color: 'linear-gradient(90deg, #0f766e, #115e59)', borderColor: '#2dd4bf' },
+        metaverse_hub: { name: 'Metaverse Server Vault', baseMin: 1400000, baseMax: 2200000, xp: 1200, reqPlots: 6, buildTicks: 29, baseCost: 15000000, color: 'linear-gradient(90deg, #be185d, #9d174d)', borderColor: '#f43f5e' },
+        hyperloop_depot: { name: 'Sky Hyperloop Depot', baseMin: 3200000, baseMax: 5000000, xp: 1800, reqPlots: 6, buildTicks: 30, baseCost: 35000000, color: 'linear-gradient(90deg, #374151, #1f2937)', borderColor: '#9ca3af' },
+        apoffice: { ap: true, name: '⚡ AP Office', baseMin: 50000000000, baseMax: 50000000000, xp: 1000, reqPlots: 1, buildTicks: 18, baseCost: 1000000000, color: 'linear-gradient(90deg, #78350f, #d97706, #7e22ce)', borderColor: '#f59e0b' },
+        apcyber: { ap: true, name: '⚡ AP Cyber Citadel', baseMin: 250000000000, baseMax: 250000000000, xp: 3000, reqPlots: 2, buildTicks: 22, baseCost: 5000000000, color: 'linear-gradient(90deg, #1e1b4b, #4338ca, #9333ea)', borderColor: '#a855f7' },
+        apapex: { ap: true, name: '⚡ AP Apex Megagrid', baseMin: 1000000000000, baseMax: 1000000000000, xp: 8000, reqPlots: 3, buildTicks: 25, baseCost: 25000000000, color: 'linear-gradient(90deg, #064e3b, #059669, #3b82f6)', borderColor: '#10b981' },
+        apquantum: { ap: true, name: '⚡ AP Quantum Spire', baseMin: 5000000000000, baseMax: 5000000000000, xp: 20000, reqPlots: 4, buildTicks: 28, baseCost: 100000000000, color: 'linear-gradient(90deg, #164e63, #0891b2, #6366f1)', borderColor: '#06b6d4' },
+        apcelestial: { ap: true, name: '⚡ AP Celestial Starstation', baseMin: 25000000000000, baseMax: 25000000000000, xp: 50000, reqPlots: 5, buildTicks: 30, baseCost: 500000000000, color: 'linear-gradient(90deg, #881337, #e11d48, #eab308)', borderColor: '#f43f5e' }
     };
 
     const AMENITIES = {
@@ -558,8 +627,12 @@
         NORMAL: { name: '⚖️ Normal Market Conditions', desc: 'Standard real estate economic climate with steady tenant demand.', rentMult: 1.0, occBoost: 0.0 }
     };
 
+    const UNIT_KEYS = Object.keys(UNIT_TYPES);
+    const UNIT_MID = new Float64Array(UNIT_KEYS.map(k => (UNIT_TYPES[k].baseMin + UNIT_TYPES[k].baseMax) * 0.5));
+
     let state = {
-        money: 15000, land: 2, floors: [],
+        developerName: 'Sky Tycoon King',
+        money: 15000, land: 2, floors: [], buildQueue: [],
         landCost: 1000,
         unitCosts: {},
         amenityStacks: {},
@@ -567,36 +640,153 @@
         stocks: { grit: 0 },
         occupancyFactor: 1.0, loanBalance: 0, loanInterestRate: 0.015, ticksSinceInterest: 0,
         currentEvent: { id: 'NORMAL', name: 'Normal Market Conditions', desc: 'Standard real estate economic climate with steady tenant demand.', duration: 0, rentMult: 1.0, occBoost: 0.0 },
-        eventTimer: 0, level: 1, xp: 0, xpToNextLevel: 10, gameTickMs: 1000, gameLoopInterval: null,
-        apUnlocked: false, freeCosts: false, autoBuildActive: false, gameStarted: false
+        eventTimer: 0, level: 1, xp: 0, xpToNextLevel: 10, gameTickMs: 1000,
+        apUnlocked: false, freeCosts: false, autoBuildActive: false, gameStarted: false, tickCounter: 0,
+        inspectedIndex: null
     };
 
     const LEVEL_TITLES = ["Novice Developer", "Commercial Apprentice", "Urban Architect", "Skyline Constructor", "Metropolitan Tycoon", "Global Real Estate Mogul"];
 
-    Object.keys(UNIT_TYPES).forEach(k => state.unitCosts[k] = UNIT_TYPES[k].baseCost);
+    UNIT_KEYS.forEach(k => state.unitCosts[k] = UNIT_TYPES[k].baseCost);
     Object.keys(AMENITIES).forEach(k => state.amenityStacks[k] = 0);
     Object.keys(EXECUTIVES).forEach(k => state.executiveStacks[k] = 0);
 
+    let rafId = null;
+    let lastFrameTime = 0;
+    let tickAccumulator = 0;
+
+    function startTickEngine() {
+        if (rafId) cancelAnimationFrame(rafId);
+        lastFrameTime = performance.now();
+        tickAccumulator = 0;
+        const loop = (now) => {
+            const dt = Math.min(250, now - lastFrameTime);
+            lastFrameTime = now;
+            if (state.gameStarted) {
+                tickAccumulator += dt;
+                while (tickAccumulator >= state.gameTickMs) {
+                    tickAccumulator -= state.gameTickMs;
+                    gameTick();
+                }
+            }
+            rafId = requestAnimationFrame(loop);
+        };
+        rafId = requestAnimationFrame(loop);
+    }
+
+    function clampBuildTicks(ticks) {
+        return Math.max(1, Math.min(MAX_BUILD_TICKS, ticks));
+    }
+
+    function getTotalMultiplier() {
+        let m = 1.0;
+        m += (state.amenityStacks.elevators * 0.10) + (state.amenityStacks.solar * 0.15) + (state.amenityStacks.garden * 0.12) +
+             (state.amenityStacks.parking * 0.18) + (state.amenityStacks.drone * 0.20) + (state.amenityStacks.fusion * 0.30) +
+             (state.amenityStacks.quantum_wifi * 0.25) + (state.amenityStacks.maglev_shuttle * 0.40) + (state.amenityStacks.antigrav_lift * 1.0);
+        m += (state.executiveStacks.eco * 0.10) + (state.executiveStacks.strategy * 0.15) + (state.executiveStacks.cbo * 0.35) + (state.executiveStacks.cap * 1.0);
+        return m;
+    }
+
+    function updateDeveloperName(name) {
+        state.developerName = (name || '').trim() || 'Sukesh';
+        document.getElementById('certificate-holder-display').textContent = state.developerName;
+        saveGame(false);
+    }
+
+    function saveGame(notify = false) {
+        try {
+            const payload = {
+                developerName: state.developerName,
+                money: state.money,
+                land: state.land,
+                floors: state.floors,
+                buildQueue: state.buildQueue,
+                landCost: state.landCost,
+                unitCosts: state.unitCosts,
+                amenityStacks: state.amenityStacks,
+                executiveStacks: state.executiveStacks,
+                stocks: state.stocks,
+                loanBalance: state.loanBalance,
+                loanInterestRate: state.loanInterestRate,
+                level: state.level,
+                xp: state.xp,
+                xpToNextLevel: state.xpToNextLevel,
+                apUnlocked: state.apUnlocked,
+                freeCosts: state.freeCosts
+            };
+            localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+            if (notify) showMessage('💾 Game saved to browser storage!', 'success');
+        } catch (_) {}
+    }
+
+    function continueSavedGame() {
+        try {
+            const raw = localStorage.getItem(SAVE_KEY);
+            if (!raw) return;
+            const saved = JSON.parse(raw);
+            state.developerName = saved.developerName || 'Sukesh';
+            state.money = saved.money ?? 15000;
+            state.land = saved.land ?? 2;
+            state.floors = Array.isArray(saved.floors) ? saved.floors : [];
+            state.buildQueue = Array.isArray(saved.buildQueue) ? saved.buildQueue.map(q => ({
+                ...q,
+                totalTicks: clampBuildTicks(q.totalTicks || 10),
+                remainingTicks: clampBuildTicks(q.remainingTicks || q.totalTicks || 10)
+            })) : [];
+            state.landCost = saved.landCost ?? 1000;
+            state.unitCosts = { ...state.unitCosts, ...(saved.unitCosts || {}) };
+            state.amenityStacks = { ...state.amenityStacks, ...(saved.amenityStacks || {}) };
+            state.executiveStacks = { ...state.executiveStacks, ...(saved.executiveStacks || {}) };
+            state.stocks = { grit: 0, ...(saved.stocks || {}) };
+            state.loanBalance = saved.loanBalance ?? 0;
+            state.loanInterestRate = saved.loanInterestRate ?? 0.015;
+            state.level = Math.min(10000, saved.level ?? 1);
+            state.xp = saved.xp ?? 0;
+            state.xpToNextLevel = saved.xpToNextLevel ?? 10;
+            state.apUnlocked = Boolean(saved.apUnlocked);
+            state.freeCosts = Boolean(saved.freeCosts);
+
+            document.getElementById('developer-name-input').value = state.developerName;
+            document.getElementById('certificate-holder-display').textContent = state.developerName;
+            document.getElementById('start-screen').style.display = 'none';
+            state.gameStarted = true;
+            renderModals();
+            updateUI();
+            startTickEngine();
+            showMessage('💾 Loaded saved Skyscraper Tycoon progress!', 'success');
+        } catch (_) {}
+    }
+
+    function resetGame() {
+        if (!confirm('Reset your tower, cash, and level back to start?')) return;
+        localStorage.removeItem(SAVE_KEY);
+        window.location.reload();
+    }
+
     function updateSliderValue(val) {
-        document.getElementById('slider-value-display').textContent = '₹' + parseInt(val).toLocaleString('en-IN');
+        document.getElementById('slider-value-display').textContent = '₹' + parseInt(val, 10).toLocaleString('en-IN');
     }
 
     function startGame() {
-        const sliderVal = parseInt(document.getElementById('initial-money-slider').value) || 15000;
+        const sliderVal = parseInt(document.getElementById('initial-money-slider').value, 10) || 15000;
         state.money = sliderVal;
         document.getElementById('start-screen').style.display = 'none';
         state.gameStarted = true;
         renderModals();
         updateUI();
-        state.gameLoopInterval = setInterval(gameTick, state.gameTickMs);
+        saveGame(false);
+        startTickEngine();
     }
 
     function openCreditModal() {
-        document.getElementById('credit-scene-modal').style.display = 'flex';
+        document.getElementById('certificate-holder-display').textContent = state.developerName || 'Sukesh';
+        const modal = document.getElementById('credit-scene-modal');
+        if (modal) modal.style.display = 'flex';
     }
 
     function closeCreditModal() {
-        document.getElementById('credit-scene-modal').style.display = 'none';
+        const modal = document.getElementById('credit-scene-modal');
+        if (modal) modal.style.display = 'none';
     }
 
     function formatCurrency(amount) {
@@ -606,21 +796,26 @@
         return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
     }
 
-    function getUsedPlots() { return state.floors.reduce((acc, f) => acc + (UNIT_TYPES[f.type]?.reqPlots || 1), 0); }
+    function getUsedPlots() {
+        const built = state.floors.reduce((acc, f) => acc + (UNIT_TYPES[f.type]?.reqPlots || 1), 0);
+        const queued = state.buildQueue.reduce((acc, q) => acc + (UNIT_TYPES[q.type]?.reqPlots || 1), 0);
+        return built + queued;
+    }
 
     function showMessage(msg, type = 'success') {
         const box = document.getElementById('message-box');
         box.textContent = msg;
         box.className = `p-2 rounded-xl text-xs font-medium border ${type === 'error' ? 'bg-red-950/85 border-red-700 text-red-300' : 'bg-emerald-950/85 border-emerald-700 text-emerald-300'}`;
         box.style.display = 'block';
-        setTimeout(() => { box.style.display = 'none'; }, 3000);
+        clearTimeout(showMessage._t);
+        showMessage._t = setTimeout(() => { box.style.display = 'none'; }, 3000);
     }
 
     function toggleModal(id) {
         const modal = document.getElementById(id);
-        if (modal) {
-            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
-        }
+        if (!modal) return;
+        modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        if (id === 'portfolio-modal' && modal.style.display === 'flex') renderPortfolio();
     }
 
     function handleAPAuth() {
@@ -629,6 +824,7 @@
         if (pwd === "AP is OP") {
             state.apUnlocked = true;
             renderModals();
+            saveGame(false);
             showMessage("⚡ AP Master Access Granted! Supreme Controls Unlocked.", "success");
             toggleModal('ap-panel');
         } else if (pwd !== null) {
@@ -640,33 +836,31 @@
         const val = parseFloat(document.getElementById('ap-cash-input').value) || 0;
         state.money += val;
         showMessage(`AP Grant: Added ${formatCurrency(val)}!`, 'success');
-        updateUI();
+        updateUI(); saveGame(false);
     }
 
     function apGiveLand() {
-        const val = parseInt(document.getElementById('ap-land-input').value) || 0;
+        const val = parseInt(document.getElementById('ap-land-input').value, 10) || 0;
         state.land += val;
         showMessage(`AP Grant: Unlocked +${val} Floors!`, 'success');
-        updateUI();
+        updateUI(); saveGame(false);
     }
 
     function apAdd500Levels() {
-        state.level += 500;
+        state.level = Math.min(10000, state.level + 500);
+        updateUI(); saveGame(false);
         if (state.level >= 10000) {
-            state.level = 10000;
             toggleModal('ap-panel');
             openCreditModal();
-            showMessage("🏆 CONGRATULATIONS! Reached Level 10,000 Game Complete!", "success");
+            showMessage("🏆 CONGRATULATIONS! Reached Level 10,000 SkyScraper Developer!", "success");
         } else {
             showMessage(`⚡ AP Boost: Added +500 Levels! Current: Level ${state.level}`, "success");
         }
-        updateUI();
     }
 
     function apSetSpeed(ms) {
         state.gameTickMs = ms;
-        if (state.gameLoopInterval) clearInterval(state.gameLoopInterval);
-        state.gameLoopInterval = setInterval(gameTick, state.gameTickMs);
+        tickAccumulator = 0;
         showMessage(`AP Engine: Speed set to ${ms}ms per tick!`, 'success');
     }
 
@@ -675,14 +869,14 @@
         showMessage(`AP Auto-Build Bot: ${state.autoBuildActive ? 'ACTIVATED 🤖' : 'DEACTIVATED'}`, 'success');
     }
 
-    function apInfiniteCash() { state.money += 999000000000000; showMessage("⚡ God Mode: Granted Trillions!", "success"); updateUI(); }
-    function apMaxAllStacks() { Object.keys(state.amenityStacks).forEach(k => state.amenityStacks[k] = 10); Object.keys(state.executiveStacks).forEach(k => state.executiveStacks[k] = 10); showMessage("⚡ Max Stacks Override Applied!", "success"); updateUI(); }
-    function apFreePrices() { state.freeCosts = !state.freeCosts; showMessage(`AP Zero-Cost: ${state.freeCosts ? 'ENABLED' : 'DISABLED'}`, 'success'); }
-    function apClearLoans() { state.loanBalance = 0; state.ticksSinceInterest = 0; showMessage("AP Override: Wiped bank loans!", "success"); updateUI(); }
+    function apInfiniteCash() { state.money += 999000000000000; showMessage("⚡ God Mode: Granted Trillions!", "success"); updateUI(); saveGame(false); }
+    function apMaxAllStacks() { Object.keys(state.amenityStacks).forEach(k => state.amenityStacks[k] = 10); Object.keys(state.executiveStacks).forEach(k => state.executiveStacks[k] = 10); showMessage("⚡ Max Stacks Override Applied!", "success"); updateUI(); saveGame(false); }
+    function apFreePrices() { state.freeCosts = !state.freeCosts; showMessage(`AP Zero-Cost: ${state.freeCosts ? 'ENABLED' : 'DISABLED'}`, 'success'); renderModals(); saveGame(false); }
+    function apClearLoans() { state.loanBalance = 0; state.ticksSinceInterest = 0; showMessage("AP Override: Wiped bank loans!", "success"); updateUI(); saveGame(false); }
 
     function apTriggerEvent() {
         const key = document.getElementById('ap-event-select').value;
-        const dur = parseInt(document.getElementById('ap-event-duration').value) || 60;
+        const dur = parseInt(document.getElementById('ap-event-duration').value, 10) || 60;
         triggerCityEvent(key, dur);
         showMessage(`AP Event Override: Forced "${CITY_EVENTS[key].name}" for ${dur}s!`, 'success');
     }
@@ -711,38 +905,69 @@
             state.land += 1;
             state.landCost = Math.ceil(state.landCost * 1.05 / 100) * 100;
             showMessage(`Acquired +1 Floor Capacity! Total: ${state.land}`, 'success');
-            updateUI();
+            updateUI(); saveGame(false);
         } else { showMessage('Insufficient funds for floor capacity!', 'error'); }
     }
 
-    function buildFloor(type) {
-        const unit = UNIT_TYPES[type];
-        let cost = state.freeCosts ? 0 : state.unitCosts[type];
+    function getUnitCostForStep(type, baseUnitCost) {
+        if (state.freeCosts) return 0;
+        const vpDiscount = (state.executiveStacks.vp * 0.06) + (state.executiveStacks.cpo * 0.08);
+        return Math.round(baseUnitCost * Math.max(0.2, (1 - vpDiscount)));
+    }
 
-        if (!state.freeCosts) {
-            let vpDiscount = (state.executiveStacks.vp * 0.06) + (state.executiveStacks.cpo * 0.08);
-            cost = Math.round(cost * Math.max(0.2, (1 - vpDiscount)));
+    function calculateBatchCost(type, count) {
+        let runningCost = state.unitCosts[type] || UNIT_TYPES[type].baseCost;
+        let total = 0;
+        for (let i = 0; i < count; i++) {
+            total += getUnitCostForStep(type, runningCost);
+            runningCost = Math.ceil(runningCost * 1.05 / 100) * 100;
         }
+        return total;
+    }
 
+    function buildFloorBatch(type, count = 1) {
+        const unit = UNIT_TYPES[type];
+        if (!unit) return;
+        const neededPlots = unit.reqPlots * count;
         const usedPlots = getUsedPlots();
-        if (usedPlots + unit.reqPlots > state.land) {
-            showMessage(`Requires ${unit.reqPlots} floor(s). Expand capacity first!`, 'error');
+        if (usedPlots + neededPlots > state.land) {
+            showMessage(`Requires ${neededPlots} floor(s). Expand capacity first!`, 'error');
             return;
         }
 
-        if (state.money >= cost) {
-            state.money -= cost;
-            state.floors.push({ type: type });
+        const totalCost = calculateBatchCost(type, count);
+        if (state.money < totalCost) {
+            showMessage(`Insufficient funds for ${count}x ${unit.name} (${formatCurrency(totalCost)}).`, 'error');
+            return;
+        }
+
+        state.money -= totalCost;
+        const buildTicks = clampBuildTicks(state.freeCosts ? Math.max(3, Math.floor(unit.buildTicks / 2)) : unit.buildTicks);
+        for (let i = 0; i < count; i++) {
+            state.buildQueue.push({
+                type,
+                name: unit.name,
+                reqPlots: unit.reqPlots,
+                xp: unit.xp,
+                totalTicks: buildTicks,
+                remainingTicks: buildTicks
+            });
             state.unitCosts[type] = Math.ceil(state.unitCosts[type] * 1.05 / 100) * 100;
-            
-            let xpGained = unit.xp * (1 + (state.amenityStacks.fiber * 0.25) + (state.executiveStacks.cio * 0.20) + (state.executiveStacks.cvo * 0.50));
-            state.xp += Math.round(xpGained);
-            
-            checkLevelUp();
-            showMessage(`Constructed ${unit.name}!`, 'success');
-            updateUI();
-            renderModals();
-        } else { showMessage('Insufficient funds for construction!', 'error'); }
+        }
+
+        showMessage(
+            count === 1
+                ? `Queued ${unit.name} (${buildTicks} ticks max 30). Check Portfolio!`
+                : `Queued ${count}x ${unit.name} for ${formatCurrency(totalCost)} (${buildTicks} ticks each).`,
+            'success'
+        );
+        updateUI();
+        renderModals();
+        saveGame(false);
+    }
+
+    function buildFloor(type) {
+        buildFloorBatch(type, 1);
     }
 
     function getStackCost(baseCost, currentStacks) {
@@ -753,23 +978,23 @@
 
     function buyAmenity(key) {
         if (state.amenityStacks[key] >= 10) return;
-        let cost = getStackCost(AMENITIES[key].baseCost, state.amenityStacks[key]);
+        const cost = getStackCost(AMENITIES[key].baseCost, state.amenityStacks[key]);
         if (state.money >= cost) {
             state.money -= cost;
             state.amenityStacks[key] += 1;
             showMessage(`Upgraded amenity stack: ${state.amenityStacks[key]}/10`, 'success');
-            updateUI(); renderModals();
+            updateUI(); renderModals(); saveGame(false);
         } else showMessage('Insufficient funds!', 'error');
     }
 
     function hireExecutive(key) {
         if (state.executiveStacks[key] >= 10) return;
-        let cost = getStackCost(EXECUTIVES[key].baseCost, state.executiveStacks[key]);
+        const cost = getStackCost(EXECUTIVES[key].baseCost, state.executiveStacks[key]);
         if (state.money >= cost) {
             state.money -= cost;
             state.executiveStacks[key] += 1;
             showMessage(`Hired/Upgraded executive stack: ${state.executiveStacks[key]}/10`, 'success');
-            updateUI(); renderModals();
+            updateUI(); renderModals(); saveGame(false);
         } else showMessage('Insufficient funds!', 'error');
     }
 
@@ -778,7 +1003,7 @@
             state.money -= cost;
             state.stocks[key] = (state.stocks[key] || 0) + 1;
             showMessage('Purchased 1 REIT Stock Share!', 'success');
-            updateUI();
+            updateUI(); saveGame(false);
         } else showMessage('Insufficient funds!', 'error');
     }
 
@@ -786,7 +1011,7 @@
         if (state.loanBalance > 0) { showMessage('Active loan present!', 'error'); return; }
         state.loanBalance = amount; state.loanInterestRate = rate; state.ticksSinceInterest = 0; state.money += amount;
         showMessage(`Secured credit line of ${formatCurrency(amount)}!`, 'success');
-        toggleModal('loan-modal'); updateUI();
+        toggleModal('loan-modal'); updateUI(); saveGame(false);
     }
 
     function repayTotalLoan() {
@@ -795,18 +1020,17 @@
             state.money -= state.loanBalance;
             state.loanBalance = 0; state.ticksSinceInterest = 0;
             showMessage(`Repaid total loan!`, 'success');
-            toggleModal('loan-modal'); updateUI();
+            toggleModal('loan-modal'); updateUI(); saveGame(false);
         } else showMessage('Insufficient funds!', 'error');
     }
 
     function checkLevelUp() {
         while (state.xp >= state.xpToNextLevel) {
             if (state.level >= 10000) break;
-            state.xp -= state.xpToNextLevel; 
+            state.xp -= state.xpToNextLevel;
             state.level += 1;
             state.xpToNextLevel = 10 * state.level;
             state.money += state.level * 5000;
-            
             if (state.level === 10000) {
                 openCreditModal();
                 showMessage("🏆 CONGRATULATIONS! Reached Level 10,000 SkyScraper Developer!", "success");
@@ -816,8 +1040,35 @@
         }
     }
 
+    function processBuildQueue() {
+        if (state.buildQueue.length === 0) return;
+        const nextQueue = [];
+        let completedCount = 0;
+        const xpMult = 1 + (state.amenityStacks.fiber * 0.25) + (state.executiveStacks.cio * 0.20) + (state.executiveStacks.cvo * 0.50);
+
+        for (let i = 0; i < state.buildQueue.length; i++) {
+            const item = state.buildQueue[i];
+            item.remainingTicks -= 1;
+            if (item.remainingTicks <= 0) {
+                state.floors.push({ type: item.type });
+                state.xp += Math.round(item.xp * xpMult);
+                completedCount += 1;
+            } else {
+                nextQueue.push(item);
+            }
+        }
+        state.buildQueue = nextQueue;
+        if (completedCount > 0) {
+            checkLevelUp();
+            showMessage(`🏗️ ${completedCount} floor(s) completed and added to your tower!`, 'success');
+        }
+    }
+
     function gameTick() {
         if (!state.gameStarted) return;
+        state.tickCounter += 1;
+
+        processBuildQueue();
 
         if (state.eventTimer > 0) {
             state.eventTimer -= 1;
@@ -830,8 +1081,7 @@
 
         if (state.autoBuildActive) {
             if (getUsedPlots() < state.land) {
-                const keys = Object.keys(UNIT_TYPES).filter(k => !UNIT_TYPES[k].ap || state.apUnlocked);
-                const affordable = keys.filter(k => state.money >= state.unitCosts[k]);
+                const affordable = UNIT_KEYS.filter(k => (!UNIT_TYPES[k].ap || state.apUnlocked) && state.money >= state.unitCosts[k]);
                 if (affordable.length > 0) buildFloor(affordable[affordable.length - 1]);
             } else {
                 buyLand();
@@ -840,29 +1090,17 @@
 
         let baseOcc = 0.70 + (Math.random() * 0.45) + state.currentEvent.occBoost;
         baseOcc += (state.amenityStacks.pool * 0.08) + (state.amenityStacks.spa * 0.10) + (state.executiveStacks.cmo * 0.08) + (state.executiveStacks.cxo * 0.12);
-        
-        let minSecurityOcc = 0.70 + (state.amenityStacks.security * 0.05) + (state.executiveStacks.cso * 0.06);
-        if (baseOcc < minSecurityOcc) baseOcc = minSecurityOcc;
-        if (baseOcc > 1.50) baseOcc = 1.50;
+        const minSecurityOcc = 0.70 + (state.amenityStacks.security * 0.05) + (state.executiveStacks.cso * 0.06);
+        state.occupancyFactor = Math.min(1.50, Math.max(minSecurityOcc, baseOcc));
 
-        state.occupancyFactor = baseOcc;
+        let rawRent = 0;
+        const factor = state.occupancyFactor * state.currentEvent.rentMult;
+        for (let i = 0; i < state.floors.length; i++) {
+            const idx = UNIT_KEYS.indexOf(state.floors[i].type);
+            if (idx >= 0) rawRent += UNIT_MID[idx] * factor;
+        }
 
-        let totalRent = 0;
-        state.floors.forEach(floor => {
-            const unit = UNIT_TYPES[floor.type];
-            let rawRent = Math.floor(Math.random() * (unit.baseMax - unit.baseMin + 1)) + unit.baseMin;
-            totalRent += Math.round(rawRent * state.occupancyFactor * state.currentEvent.rentMult);
-        });
-
-        let totalMult = 1.0;
-        totalMult += (state.amenityStacks.elevators * 0.10) + (state.amenityStacks.solar * 0.15) + (state.amenityStacks.garden * 0.12) + 
-                  (state.amenityStacks.parking * 0.18) + (state.amenityStacks.drone * 0.20) + (state.amenityStacks.fusion * 0.30) + 
-                  (state.amenityStacks.quantum_wifi * 0.25) + (state.amenityStacks.maglev_shuttle * 0.40) + (state.amenityStacks.antigrav_lift * 1.0);
-                  
-        totalMult += (state.executiveStacks.eco * 0.10) + (state.executiveStacks.strategy * 0.15) + (state.executiveStacks.cbo * 0.35) + (state.executiveStacks.cap * 1.0);
-
-        totalRent = Math.round(totalRent * totalMult);
-
+        let totalRent = Math.round(rawRent * getTotalMultiplier());
         if (state.stocks.grit > 0) {
             totalRent += Math.round(state.stocks.grit * 80 * (1 + (state.executiveStacks.ir * 0.25)));
         }
@@ -871,7 +1109,7 @@
             state.ticksSinceInterest += 1;
             if (state.ticksSinceInterest >= 10) {
                 state.ticksSinceInterest = 0;
-                let effectiveRate = state.loanInterestRate * Math.max(0.1, (1 - (state.executiveStacks.cfo * 0.10) - (state.executiveStacks.clo * 0.12)));
+                const effectiveRate = state.loanInterestRate * Math.max(0.1, (1 - (state.executiveStacks.cfo * 0.10) - (state.executiveStacks.clo * 0.12)));
                 state.loanBalance += Math.round(state.loanBalance * effectiveRate);
             }
         }
@@ -885,29 +1123,77 @@
             setTimeout(() => { pulse.textContent = ''; }, 700);
         }
 
+        if (state.tickCounter % 5 === 0) saveGame(false);
         updateUI();
+    }
+
+    function renderPortfolio() {
+        const qList = document.getElementById('portfolio-queue-list');
+        const qSummary = document.getElementById('portfolio-queue-summary');
+        const secPerTick = state.gameTickMs / 1000;
+        qSummary.textContent = `${state.buildQueue.length} active`;
+
+        if (state.buildQueue.length === 0) {
+            qList.innerHTML = '<p class="text-gray-400">No units currently in construction.</p>';
+        } else {
+            qList.innerHTML = state.buildQueue.map((item, idx) => {
+                const total = clampBuildTicks(item.totalTicks || 10);
+                const left = clampBuildTicks(item.remainingTicks || total);
+                const pct = Math.max(0, Math.min(100, Math.round(((total - left) / total) * 100)));
+                const etaSec = (left * secPerTick).toFixed(1);
+                return `
+                    <div class="bg-gray-900/80 p-2 rounded-lg border border-gray-700 space-y-1">
+                        <div class="flex justify-between font-semibold">
+                            <span>#${idx + 1} ${item.name} (${item.reqPlots} F)</span>
+                            <span class="text-amber-300 font-mono">${left}/${total} ticks (~${etaSec}s)</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-1.5 overflow-hidden">
+                            <div class="bg-cyan-400 h-1.5 rounded-full" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        const counts = {};
+        state.floors.forEach(f => { counts[f.type] = (counts[f.type] || 0) + 1; });
+        const entries = Object.entries(counts);
+        const uList = document.getElementById('portfolio-units-list');
+        const stockLine = `<div class="flex justify-between text-teal-300"><span>Global REIT (GRIT)</span><span>${state.stocks.grit || 0} shares</span></div>`;
+        if (entries.length === 0) {
+            uList.innerHTML = `<p class="text-gray-400">No completed floors yet.</p>${stockLine}`;
+        } else {
+            uList.innerHTML = entries.map(([type, count]) =>
+                `<div class="flex justify-between"><span>${UNIT_TYPES[type]?.name || type}</span><span class="font-bold text-white">${count}</span></div>`
+            ).join('') + stockLine;
+        }
     }
 
     function renderModals() {
         let buildHTML = '';
         let count = 0;
-        Object.keys(UNIT_TYPES).forEach(k => {
+        UNIT_KEYS.forEach(k => {
             const u = UNIT_TYPES[k];
             if (u.ap && !state.apUnlocked) return;
             count++;
-            let vpDiscount = (state.executiveStacks.vp * 0.06) + (state.executiveStacks.cpo * 0.08);
-            let cost = state.freeCosts ? 0 : Math.round(state.unitCosts[k] * Math.max(0.2, (1 - vpDiscount)));
+            const cost1 = getUnitCostForStep(k, state.unitCosts[k]);
+            const cost5 = calculateBatchCost(k, 5);
+            const cost10 = calculateBatchCost(k, 10);
+            const ticks = clampBuildTicks(state.freeCosts ? Math.max(3, Math.floor(u.buildTicks / 2)) : u.buildTicks);
 
             buildHTML += `
                 <div class="bg-gray-800/90 p-2.5 rounded-xl border ${u.ap ? 'border-amber-500/80 bg-amber-950/30' : 'border-gray-700'} flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                     <div>
                         <h3 class="font-bold ${u.ap ? 'text-amber-300' : 'text-indigo-300'} text-xs">${u.name}</h3>
-                        <p class="text-[10px] text-gray-400">Yield: ~${formatCurrency(Math.round((u.baseMin + u.baseMax)/2))}/s (+${u.xp} XP)</p>
-                        <p class="text-xs font-bold text-gray-200">Cost: <span class="text-emerald-400">${formatCurrency(cost)}</span> | Req Floors: ${u.reqPlots}</p>
+                        <p class="text-[10px] text-gray-400">Yield: ~${formatCurrency(Math.round((u.baseMin + u.baseMax)/2))}/s (+${u.xp} XP) &bull; Build: ${ticks} ticks (max 30)</p>
+                        <p class="text-xs font-bold text-gray-200">Cost: <span class="text-emerald-400">${formatCurrency(cost1)}</span> | Req Floors: ${u.reqPlots}</p>
+                        <p class="text-[9px] text-gray-400">5x: ${formatCurrency(cost5)} &bull; 10x: ${formatCurrency(cost10)}</p>
                     </div>
-                    <button onclick="buildFloor('${k}')" class="glow-btn ${u.ap ? 'bg-gradient-to-r from-amber-500 to-purple-600' : 'bg-emerald-600 hover:bg-emerald-500'} text-white font-bold py-1 px-3 rounded-xl text-xs shadow-md whitespace-nowrap">
-                        Build
-                    </button>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="buildFloorBatch('${k}', 1)" class="glow-btn ${u.ap ? 'bg-gradient-to-r from-amber-500 to-purple-600' : 'bg-emerald-600 hover:bg-emerald-500'} text-white font-bold py-1 px-3 rounded-xl text-xs shadow-md whitespace-nowrap">Build</button>
+                        <button type="button" onclick="buildFloorBatch('${k}', 5)" class="glow-btn bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-1 px-2.5 rounded-xl text-xs shadow-md whitespace-nowrap">Build 5</button>
+                        <button type="button" onclick="buildFloorBatch('${k}', 10)" class="glow-btn bg-purple-600 hover:bg-purple-500 text-white font-bold py-1 px-2.5 rounded-xl text-xs shadow-md whitespace-nowrap">Build 10</button>
+                    </div>
                 </div>
             `;
         });
@@ -920,16 +1206,15 @@
             const a = AMENITIES[k];
             const stacks = state.amenityStacks[k];
             totalAmenStacks += stacks;
-            let cost = getStackCost(a.baseCost, stacks);
-
+            const cost = getStackCost(a.baseCost, stacks);
             amenHTML += `
-                <div class="bg-gray-800/90 p-2 rounded-xl border border-gray-700 flex justify-between items-center">
+                <div class="bg-gray-800/90 p-2 rounded-xl border border-gray-700 flex justify-between items-center gap-2">
                     <div>
                         <h3 class="font-bold text-purple-300 text-xs">${a.name}</h3>
                         <p class="text-[10px] text-gray-400">${a.desc} Stacks: <span class="font-bold text-white">${stacks}</span>/10</p>
                         <p class="text-xs font-bold text-gray-200">Next Cost: <span class="text-purple-400">${stacks >= 10 ? 'MAX' : formatCurrency(cost)}</span></p>
                     </div>
-                    <button onclick="buyAmenity('${k}')" class="glow-btn bg-purple-600 hover:bg-purple-500 text-white font-bold py-1 px-3 rounded-xl text-xs whitespace-nowrap">Upgrade</button>
+                    <button type="button" onclick="buyAmenity('${k}')" class="glow-btn bg-purple-600 hover:bg-purple-500 text-white font-bold py-1 px-3 rounded-xl text-xs whitespace-nowrap">Upgrade</button>
                 </div>
             `;
         });
@@ -942,16 +1227,15 @@
             const e = EXECUTIVES[k];
             const stacks = state.executiveStacks[k];
             totalExecStacks += stacks;
-            let cost = getStackCost(e.baseCost, stacks);
-
+            const cost = getStackCost(e.baseCost, stacks);
             execHTML += `
-                <div class="bg-gray-800/90 p-2 rounded-xl border border-gray-700 flex justify-between items-center">
+                <div class="bg-gray-800/90 p-2 rounded-xl border border-gray-700 flex justify-between items-center gap-2">
                     <div>
                         <h3 class="font-bold text-amber-300 text-xs">${e.name}</h3>
                         <p class="text-[10px] text-gray-400">${e.desc} Stacks: <span class="font-bold text-white">${stacks}</span>/10</p>
                         <p class="text-xs font-bold text-gray-200">Next Cost: <span class="text-amber-400">${stacks >= 10 ? 'MAX' : formatCurrency(cost)}</span></p>
                     </div>
-                    <button onclick="hireExecutive('${k}')" class="glow-btn bg-amber-600 hover:bg-amber-500 text-white font-bold py-1 px-3 rounded-xl text-xs whitespace-nowrap">Hire/Upgrade</button>
+                    <button type="button" onclick="hireExecutive('${k}')" class="glow-btn bg-amber-600 hover:bg-amber-500 text-white font-bold py-1 px-3 rounded-xl text-xs whitespace-nowrap">Hire/Upgrade</button>
                 </div>
             `;
         });
@@ -962,18 +1246,48 @@
     function inspectFloor(index) {
         const floor = state.floors[index];
         if (!floor) return;
+        state.inspectedIndex = index;
         const u = UNIT_TYPES[floor.type];
+        const refund = Math.round((state.unitCosts[floor.type] || u.baseCost) * 0.5);
         document.getElementById('inspect-title').textContent = `Floor #${index + 1} Inspection`;
         document.getElementById('inspect-type').textContent = u.name;
-        document.getElementById('inspect-yield').textContent = `~${formatCurrency(Math.round(((u.baseMin + u.baseMax)/2) * state.occupancyFactor * state.currentEvent.rentMult))}/s`;
+        document.getElementById('inspect-yield').textContent = `~${formatCurrency(Math.round(((u.baseMin + u.baseMax)/2) * state.occupancyFactor * state.currentEvent.rentMult * getTotalMultiplier()))}/s`;
         document.getElementById('inspect-plots').textContent = u.reqPlots;
+        document.getElementById('inspect-refund').textContent = formatCurrency(refund);
         toggleModal('inspect-modal');
+    }
+
+    function demolishInspectedFloor() {
+        const idx = state.inspectedIndex;
+        if (idx === null || !state.floors[idx]) return;
+        const floor = state.floors[idx];
+        const u = UNIT_TYPES[floor.type];
+        const refund = Math.round((state.unitCosts[floor.type] || u.baseCost) * 0.5);
+        state.floors.splice(idx, 1);
+        state.money += refund;
+        state.inspectedIndex = null;
+        toggleModal('inspect-modal');
+        showMessage(`Demolished ${u.name} for a ${formatCurrency(refund)} refund.`, 'success');
+        updateUI();
+        renderModals();
+        saveGame(false);
+    }
+
+    function getSkylineTier(floorsCount) {
+        if (floorsCount >= 75) return 'Orbital Supertall';
+        if (floorsCount >= 40) return 'Megatower';
+        if (floorsCount >= 15) return 'High-Rise';
+        if (floorsCount >= 1) return 'Mid-Rise';
+        return 'Foundation';
     }
 
     function updateUI() {
         document.getElementById('money-display').textContent = formatCurrency(state.money);
         document.getElementById('apartment-display').textContent = state.floors.length;
-        
+        document.getElementById('queue-count-badge').textContent = `${state.buildQueue.length} Building`;
+        document.getElementById('skyline-tier-badge').textContent = getSkylineTier(state.floors.length);
+        document.getElementById('multiplier-badge').textContent = `${getTotalMultiplier().toFixed(2)}x Yield`;
+
         const usedPlots = getUsedPlots();
         document.getElementById('land-display').textContent = `${usedPlots} / ${state.land}`;
         const plotStatus = document.getElementById('plot-status');
@@ -986,15 +1300,16 @@
         document.getElementById('occupancy-rate-display').textContent = `Market Occupancy: ${Math.round(state.occupancyFactor * 100)}%`;
 
         let estRent = 0;
-        state.floors.forEach(f => {
-            const u = UNIT_TYPES[f.type];
-            estRent += Math.round(((u.baseMin + u.baseMax) / 2) * state.occupancyFactor * state.currentEvent.rentMult);
-        });
-        document.getElementById('rent-rate-display').textContent = formatCurrency(estRent);
+        const factor = state.occupancyFactor * state.currentEvent.rentMult * getTotalMultiplier();
+        for (let i = 0; i < state.floors.length; i++) {
+            const idx = UNIT_KEYS.indexOf(state.floors[i].type);
+            if (idx >= 0) estRent += UNIT_MID[idx] * factor;
+        }
+        document.getElementById('rent-rate-display').textContent = formatCurrency(Math.round(estRent));
 
         document.getElementById('level-display').textContent = state.level;
         document.getElementById('info-level-num').textContent = `Level ${state.level}`;
-        
+
         let rankTitle = "Novice Developer";
         if (state.level >= 10000) {
             rankTitle = "SkyScraper Developer";
@@ -1002,7 +1317,6 @@
             const titleIndex = Math.min(Math.floor(state.level / 2000), LEVEL_TITLES.length - 1);
             rankTitle = LEVEL_TITLES[titleIndex];
         }
-        
         document.getElementById('level-title').textContent = rankTitle;
         document.getElementById('info-level-title').textContent = rankTitle;
 
@@ -1010,16 +1324,15 @@
         document.getElementById('xp-next-display').textContent = state.xpToNextLevel;
         document.getElementById('xp-bar').style.width = `${Math.min(100, (state.xp / state.xpToNextLevel) * 100)}%`;
 
-        let currentLandCost = state.freeCosts ? 0 : Math.round(state.landCost * Math.max(0.3, (1 - (state.executiveStacks.eng * 0.07))));
+        const currentLandCost = state.freeCosts ? 0 : Math.round(state.landCost * Math.max(0.3, (1 - (state.executiveStacks.eng * 0.07))));
         document.getElementById('land-cost-display').textContent = formatCurrency(currentLandCost);
-
         document.getElementById('grit-shares').textContent = state.stocks.grit || 0;
 
         if (state.loanBalance > 0) {
             document.getElementById('active-loan-badge').classList.remove('hidden');
             document.getElementById('active-loan-card').classList.remove('hidden');
             document.getElementById('loan-balance-display').textContent = formatCurrency(state.loanBalance);
-            let rate = state.loanInterestRate * Math.max(0.1, (1 - (state.executiveStacks.cfo * 0.10) - (state.executiveStacks.clo * 0.12)));
+            const rate = state.loanInterestRate * Math.max(0.1, (1 - (state.executiveStacks.cfo * 0.10) - (state.executiveStacks.clo * 0.12)));
             document.getElementById('loan-rate-display').textContent = `${(rate * 100).toFixed(1)}%`;
         } else {
             document.getElementById('active-loan-badge').classList.add('hidden');
@@ -1030,10 +1343,11 @@
         const emptyMsg = document.getElementById('empty-tower-msg');
         viewport.querySelectorAll('.floor-item').forEach(el => el.remove());
 
-        if (state.floors.length === 0) {
+        if (state.floors.length === 0 && state.buildQueue.length === 0) {
             if (emptyMsg) emptyMsg.style.display = 'block';
         } else {
             if (emptyMsg) emptyMsg.style.display = 'none';
+            const frag = document.createDocumentFragment();
             state.floors.forEach((floor, index) => {
                 const u = UNIT_TYPES[floor.type];
                 const floorDiv = document.createElement('div');
@@ -1043,11 +1357,27 @@
                 floorDiv.innerHTML = `
                     <div class="floor-windows"><div class="window-pane"></div><div class="window-pane"></div><div class="window-pane"></div><div class="window-pane"></div></div>
                     <span class="text-white text-xs font-bold z-10 truncate">${index + 1}. ${u.name} (${u.reqPlots} F)</span>
-                    <span class="text-xs font-extrabold z-10 text-emerald-300 ml-1">~${formatCurrency(Math.round(((u.baseMin + u.baseMax) / 2) * state.occupancyFactor * state.currentEvent.rentMult))}/s</span>
+                    <span class="text-xs font-extrabold z-10 text-emerald-300 ml-1">~${formatCurrency(Math.round(((u.baseMin + u.baseMax) / 2) * factor))}/s</span>
                 `;
-                viewport.appendChild(floorDiv);
+                frag.appendChild(floorDiv);
             });
+            state.buildQueue.forEach((item, index) => {
+                const u = UNIT_TYPES[item.type];
+                const qDiv = document.createElement('div');
+                qDiv.className = 'floor-item opacity-75';
+                qDiv.style = `background: repeating-linear-gradient(45deg, #1e293b, #1e293b 10px, #334155 10px, #334155 20px); border-color: ${u.borderColor}; border-style: dashed;`;
+                qDiv.onclick = () => toggleModal('portfolio-modal');
+                qDiv.innerHTML = `
+                    <span class="text-amber-200 text-xs font-bold z-10 truncate">⏳ Q${index + 1}. ${item.name} (${item.reqPlots} F)</span>
+                    <span class="text-xs font-extrabold z-10 text-cyan-300 ml-1">${item.remainingTicks}t left</span>
+                `;
+                frag.appendChild(qDiv);
+            });
+            viewport.appendChild(frag);
         }
+
+        const pModal = document.getElementById('portfolio-modal');
+        if (pModal && pModal.style.display === 'flex') renderPortfolio();
     }
 
     window.onload = function() {
@@ -1059,6 +1389,11 @@
                 document.getElementById('current-font-size-display').textContent = size;
             });
         }
+        try {
+            if (localStorage.getItem(SAVE_KEY)) {
+                document.getElementById('continue-game-btn').classList.remove('hidden');
+            }
+        } catch (_) {}
     };
 </script>
 
